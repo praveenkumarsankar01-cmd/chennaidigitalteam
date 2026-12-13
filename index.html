@@ -1619,7 +1619,7 @@ footer{background:var(--bg1);border-top:1px solid var(--glass-b);position:relati
 .pf-btn:focus-visible,.pf-card:focus-visible{outline:3px solid var(--navy);outline-offset:3px}
 /* auto-scrolling rows (right to left, same idea as the Tools marquee) */
 .pf-row{--cols:4;--gap:24px;container-type:inline-size;overflow:hidden}
-.pf-track{display:flex;width:max-content;animation:pf-left 45s linear infinite}
+.pf-track{display:flex;width:max-content;animation:pf-left var(--dur,45s) linear infinite}
 .pf-row:hover .pf-track,.pf-row:focus-within .pf-track{animation-play-state:paused}
 @keyframes pf-left{from{transform:translateX(0)}to{transform:translateX(-50%)}}
 .pf-item{flex:none;width:calc((100cqw - (var(--cols) - 1) * var(--gap)) / var(--cols));margin-right:var(--gap)}
@@ -1627,15 +1627,17 @@ footer{background:var(--bg1);border-top:1px solid var(--glass-b);position:relati
 @media(max-width:560px){.pf-row{--cols:1}.pf-gt{font-size:24px}.pf-btn{width:100%}}
 @media(prefers-reduced-motion:reduce){.pf-track{animation:none}.pf-row{overflow-x:auto}.pf-dup{display:none}}
 /* website + poster cards */
-.pf-card{display:block;color:inherit;text-decoration:none}
+.pf-card{display:block;color:inherit;text-decoration:none;cursor:pointer}
+.pf-poster:hover .pf-name{color:var(--blue)}
 .pf-img{display:block;width:100%;object-fit:cover;border-radius:14px;background:#E3EDFF}
 .pf-web .pf-img{aspect-ratio:16/10}
-.pf-poster .pf-img{aspect-ratio:1/1}
+.pf-poster .pf-img{aspect-ratio:1/1;object-fit:cover;object-position:center}
 .pf-name{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:12px;font-size:14px;font-weight:700;color:var(--navy)}
 .pf-name svg{flex:none;width:14px;height:14px;fill:none;stroke:var(--blue);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .pf-web:hover .pf-name{color:var(--blue)}
 /* seo cards */
-.pf-seo{background:#fff;border:1px solid var(--line);border-radius:16px;padding:20px}
+.pf-seo{background:#fff;border:1px solid var(--line);border-radius:16px;padding:20px;transition:border-color .2s}
+.pf-seo:hover{border-color:var(--blue)}
 .pf-seo .pf-name{margin:0;display:block;font-size:13px}
 .pf-stat{margin:8px 0 2px;font-size:36px;font-weight:800;line-height:1.1;color:var(--green)}
 .pf-metric{margin:0 0 14px;font-size:13px;font-weight:500;color:var(--muted)}
@@ -1659,24 +1661,27 @@ footer{background:var(--bg1);border-top:1px solid var(--glass-b);position:relati
   /* ===== EDIT HERE: all project data lives in this one object ===== */
   var PROJECTS = {
     website: {
-      title:'Website Projects', desc:'Business websites for clinics, stores and service companies.', cta:'View All Website Projects', open:'openProjectShowcase',
+      title:'Website Projects', desc:'Business websites and sales funnels for clinics, stores, coaches and service companies.', cta:'View All Website Projects', open:'openProjectShowcase',
       icon:'<rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/>',
       items:[
         {name:'Alpha Clinic',img:'assets/card-alpha.webp',href:'https://alpha-clinic-bay.vercel.app/'},
         {name:'Origin Dentals',img:'assets/card-origin.webp',href:'https://origin-dentals.vercel.app/'},
         {name:"Vynox Men's Wear",img:'assets/card-vynox.webp',href:'https://vynox-menswear.vercel.app/'},
-        {name:'Keystone Fence & Deck',img:'assets/card-keystone.webp',href:'https://keystone-fence02.vercel.app/'}
+        {name:'Keystone Fence & Deck',img:'assets/card-keystone.webp',href:'https://keystone-fence02.vercel.app/'},
+        {name:'Devia Coaching',img:'assets/card-devia.webp',href:'https://deviacoaching.vercel.app/'},
+        {name:'Andria Fitness',img:'assets/card-andria.webp',href:'https://andriafitness.vercel.app/'},
+        {name:'Learn English with Emma',img:'assets/card-emma.webp',href:'https://englishwithemma.vercel.app/'}
       ]
     },
     poster: {
       title:'Poster Projects', desc:'Promotional posters and social media designs for campaigns, offers and events.', cta:'View All Poster Projects', open:'openDesignShowcase',
       icon:'<rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="1.5"/><path d="M21 15l-5-5L5 21"/>',
-      /* swap these image paths for each business's own poster when you have them */
+      /* these are your design projects; tab = which tab of the design popup opens on click */
       items:[
-        {name:'Alpha Clinic',img:'assets/pj-design.webp'},
-        {name:'Origin Dentals',img:'assets/design-3.png'},
-        {name:"Vynox Men's Wear",img:'assets/design-4.png'},
-        {name:'Keystone Fence & Deck',img:'assets/project.png'}
+        {name:'Business Promotional Banners',img:'assets/project.png',tab:0},
+        {name:'Product Advertisement Creatives',img:'assets/design-3.png',tab:1},
+        {name:'Instagram Story Templates',img:'assets/design-4.png',tab:2},
+        {name:'Social Media & Poster Design',img:'assets/pj-design.webp',tab:0}
       ]
     },
     seo: {
@@ -1708,23 +1713,26 @@ footer{background:var(--bg1);border-top:1px solid var(--glass-b);position:relati
         '<img class="pf-img" src="'+esc(i.img)+'" alt="'+esc(i.name)+' website screenshot" loading="lazy" decoding="async">'+
         '<span class="pf-name">'+esc(i.name)+EXT+'</span></a>';
     },
-    poster:function(i){
-      return '<figure class="pf-card pf-poster" style="margin:0"><img class="pf-img" src="'+esc(i.img)+'" alt="'+esc(i.name)+' poster design" loading="lazy" decoding="async">'+
-        '<figcaption class="pf-name">'+esc(i.name)+'</figcaption></figure>';
+    poster:function(i,dup){
+      return '<a class="pf-card pf-poster" href="#services" data-open="openDesignShowcase" data-tab="'+i.tab+'"'+(dup?' tabindex="-1"':'')+'>'+
+        '<img class="pf-img" src="'+esc(i.img)+'" alt="'+esc(i.name)+' poster design" loading="lazy" decoding="async">'+
+        '<span class="pf-name">'+esc(i.name)+'</span></a>';
     },
-    seo:function(i){
-      return '<article class="pf-card pf-seo"><h4 class="pf-name">'+esc(i.name)+'</h4><p class="pf-stat">'+esc(i.stat)+'</p><p class="pf-metric">'+esc(i.label)+'</p>'+spark(i.spark)+'</article>';
+    seo:function(i,dup){
+      return '<a class="pf-card pf-seo" href="#services" data-open="openSeoShowcase"'+(dup?' tabindex="-1"':'')+'><span class="pf-name">'+esc(i.name)+'</span><p class="pf-stat">'+esc(i.stat)+'</p><p class="pf-metric">'+esc(i.label)+'</p>'+spark(i.spark)+'</a>';
     }
   };
 
   function group(key){
     var g=PROJECTS[key];
-    function set(dup){return g.items.map(function(i){return '<div class="pf-item'+(dup?' pf-dup':'')+'"'+(dup?' aria-hidden="true"':'')+'>'+CARD[key](i,dup)+'</div>';}).join('');}
+    var reps=Math.max(1,Math.ceil(4/g.items.length)),list=[];
+    for(var r=0;r<reps;r++)list=list.concat(g.items);
+    function set(dup){return list.map(function(i){return '<div class="pf-item'+(dup?' pf-dup':'')+'"'+(dup?' aria-hidden="true"':'')+'>'+CARD[key](i,dup)+'</div>';}).join('');}
     return '<div class="pf-group">'+
       '<div class="pf-gh"><div class="pf-gl"><span class="pf-tile"><svg viewBox="0 0 24 24" aria-hidden="true">'+g.icon+'</svg></span>'+
       '<div><h3 class="pf-gt">'+esc(g.title)+'</h3><p class="pf-gd">'+esc(g.desc)+'</p></div></div>'+
       '<a class="pf-btn" href="#services" data-open="'+g.open+'">'+esc(g.cta)+' &rarr;</a></div>'+
-      '<div class="pf-row"><div class="pf-track">'+set(false)+set(true)+'</div></div></div>';
+      '<div class="pf-row"><div class="pf-track" style="--dur:'+(list.length*10)+'s">'+set(false)+set(true)+'</div></div></div>';
   }
 
   var root=document.getElementById('pf-groups');
@@ -1732,7 +1740,11 @@ footer{background:var(--bg1);border-top:1px solid var(--glass-b);position:relati
   root.addEventListener('click',function(e){
     var a=e.target.closest('[data-open]'); if(!a)return;
     var fn=window[a.getAttribute('data-open')];
-    if(typeof fn==='function'){e.preventDefault();fn();}
+    if(typeof fn==='function'){
+      e.preventDefault();fn();
+      var t=a.getAttribute('data-tab');
+      if(t!==null&&typeof window.switchDesignTab==='function')window.switchDesignTab(+t,document.querySelectorAll('#desTabs .ps-tab')[+t]);
+    }
   });
 })();
 </script>
