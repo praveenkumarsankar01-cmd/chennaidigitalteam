@@ -1417,6 +1417,17 @@ footer{background:var(--bg1);border-top:1px solid var(--glass-b);position:relati
 /* bottom block now holds only the tab button: centre it */
 .pp-ctas-nav{justify-content:center}
 </style>
+<style id="dg-css">
+.dg-grid{display:grid;gap:1.25rem;margin:0 0 1.5rem}
+.dg-ads{grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr))}
+.dg-stories{grid-template-columns:repeat(auto-fill,minmax(min(100%,230px),1fr))}
+.dg-banners{grid-template-columns:1fr}
+.dg-item{margin:0}
+.dg-frame{border-radius:14px;overflow:hidden;background:#e9edf5;border:1px solid rgba(128,128,128,.25)}
+.dg-ads .dg-frame{aspect-ratio:4/5}.dg-stories .dg-frame{aspect-ratio:9/16}.dg-banners .dg-frame{aspect-ratio:1800/771}
+.dg-img{display:block;width:100%;height:100%;object-fit:cover}
+.dg-item figcaption{margin-top:.6rem;text-align:center;font-size:.85rem;font-weight:600;color:var(--t3)}
+</style>
 </head>
 <body>
 <!-- Icons: Font Awesome Free 6.5.0 by @fontawesome - https://fontawesome.com - CC BY 4.0 / brand icons are trademarks of their owners -->
@@ -1619,6 +1630,7 @@ footer{background:var(--bg1);border-top:1px solid var(--glass-b);position:relati
 .pf-btn:focus-visible,.pf-card:focus-visible{outline:3px solid var(--navy);outline-offset:3px}
 /* auto-scrolling rows (right to left, same idea as the Tools marquee) */
 .pf-row{--cols:4;--gap:24px;container-type:inline-size;overflow:hidden}
+.pf-row-website,.pf-row-poster{--cols:3}
 .pf-track{display:flex;width:max-content;animation:pf-left var(--dur,45s) linear infinite}
 .pf-row:hover .pf-track,.pf-row:focus-within .pf-track{animation-play-state:paused}
 @keyframes pf-left{from{transform:translateX(0)}to{transform:translateX(-50%)}}
@@ -1631,18 +1643,32 @@ footer{background:var(--bg1);border-top:1px solid var(--glass-b);position:relati
 .pf-poster:hover .pf-name{color:var(--blue)}
 .pf-img{display:block;width:100%;object-fit:cover;border-radius:14px;background:#E3EDFF}
 .pf-web .pf-img{aspect-ratio:16/10}
-.pf-poster .pf-img{aspect-ratio:1/1;object-fit:cover;object-position:center}
+.pf-poster .pf-img{aspect-ratio:4/5;object-fit:cover;object-position:center 30%;border-radius:0}
 .pf-name{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:12px;font-size:14px;font-weight:700;color:var(--navy)}
 .pf-name svg{flex:none;width:14px;height:14px;fill:none;stroke:var(--blue);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .pf-web:hover .pf-name{color:var(--blue)}
-/* seo cards */
-.pf-seo{background:#fff;border:1px solid var(--line);border-radius:16px;padding:20px;transition:border-color .2s}
-.pf-seo:hover{border-color:var(--blue)}
-.pf-seo .pf-name{margin:0;display:block;font-size:13px}
-.pf-stat{margin:8px 0 2px;font-size:36px;font-weight:800;line-height:1.1;color:var(--green)}
-.pf-metric{margin:0 0 14px;font-size:13px;font-weight:500;color:var(--muted)}
-.pf-spark{display:block;width:100%;height:56px}
-.pf-spark .a{fill:rgba(26,95,232,.12)}.pf-spark .l{fill:none;stroke:var(--blue);stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
+/* shared: rows of equal-height items */
+.pf-item{display:flex}
+.pf-item>*{flex:1;min-width:0}
+/* SEO: ONE large rectangle card, no scrolling (same layout as the old project card) */
+.pf-single{max-width:780px}
+.pf-seo{display:flex;flex-direction:column;background:#fff;border:1px solid var(--line);border-radius:20px;overflow:hidden}
+.pf-seo-img{position:relative}
+.pf-seo .pf-img{border-radius:0;aspect-ratio:8/3}
+.pf-tags{position:absolute;top:16px;right:16px;display:flex;flex-wrap:wrap;justify-content:flex-end;gap:8px}
+.pf-tag{background:rgba(11,27,77,.9);color:#fff;font-size:12px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;padding:6px 14px;border-radius:99px}
+.pf-sb{padding:28px 32px 32px}
+.pf-st{margin:0;font-size:clamp(20px,2.4vw,26px);font-weight:800;line-height:1.25;color:var(--navy)}
+.pf-sd{margin:14px 0 18px;font-size:16px;line-height:1.7;color:var(--muted)}
+.pf-chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:28px}
+.pf-chip{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:700;color:var(--muted);background:#fff;border:1px solid var(--line);border-radius:99px;padding:6px 14px}
+.pf-chip svg,.pf-sbtn svg{flex:none;width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.pf-acts{display:flex;flex-wrap:wrap;gap:12px}
+.pf-sbtn{flex:1 1 200px;min-height:52px;display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:0 20px;border-radius:12px;font:700 15px 'Plus Jakarta Sans',system-ui,sans-serif;text-decoration:none;transition:background .2s,border-color .2s}
+.pf-sbtn.pri{background:var(--blue);border:1px solid var(--blue);color:#fff}.pf-sbtn.pri:hover{background:#1450C4}
+.pf-sbtn.sec{background:#fff;border:1px solid var(--line);color:var(--navy)}.pf-sbtn.sec:hover{border-color:var(--blue);color:var(--blue)}
+.pf-sbtn:focus-visible{outline:3px solid var(--navy);outline-offset:2px}
+@media(max-width:560px){.pf-sb{padding:20px}.pf-seo .pf-img{aspect-ratio:16/9}}
 </style>
 
 <section id="projects" class="pf-section" aria-labelledby="pf-title">
@@ -1676,23 +1702,30 @@ footer{background:var(--bg1);border-top:1px solid var(--glass-b);position:relati
     poster: {
       title:'Poster Projects', desc:'Promotional posters and social media designs for campaigns, offers and events.', cta:'View All Poster Projects', open:'openDesignShowcase',
       icon:'<rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="1.5"/><path d="M21 15l-5-5L5 21"/>',
-      /* these are your design projects; tab = which tab of the design popup opens on click */
+      /* product ads + story templates only (banners are inside the popup). tab 0 = Product Ads, 1 = Story Templates */
       items:[
-        {name:'Business Promotional Banners',img:'assets/project.png',tab:0},
-        {name:'Product Advertisement Creatives',img:'assets/design-3.png',tab:1},
-        {name:'Instagram Story Templates',img:'assets/design-4.png',tab:2},
-        {name:'Social Media & Poster Design',img:'assets/pj-design.webp',tab:0}
+        {name:'Skincare Serum Ad',img:'assets/t-ad-skincare.webp',tab:0},
+        {name:'Fashion Story Template',img:'assets/t-story-fashion.webp',tab:1},
+        {name:'Wireless Earbuds Ad',img:'assets/t-ad-earbuds.webp',tab:0},
+        {name:'Fitness Story Template',img:'assets/t-story-fitness.webp',tab:1},
+        {name:'Smartwatch Ad',img:'assets/t-ad-smartwatch.webp',tab:0},
+        {name:'Healthy Food Story Template',img:'assets/t-story-food.webp',tab:1},
+        {name:'Artisanal Coffee Ad',img:'assets/t-ad-coffee.webp',tab:0},
+        {name:'Travel Story Template',img:'assets/t-story-travel.webp',tab:1},
+        {name:'Running Shoes Ad',img:'assets/t-ad-shoes.webp',tab:0},
+        {name:'Home Interior Story Template',img:'assets/t-story-interior.webp',tab:1}
       ]
     },
     seo: {
       title:'SEO Projects', desc:'SEO work that improves Google rankings, website traffic and real enquiries.', cta:'View All SEO Projects', open:'openSeoShowcase',
       icon:'<circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/>',
-      items:[
-        {name:'Alpha Clinic',stat:'+185%',label:'Organic Traffic',spark:[10,16,14,26,22,38,44,52,60]},
-        {name:'Origin Dentals',stat:'+142%',label:'Keyword Rankings',spark:[12,18,22,20,30,34,42,48,56]},
-        {name:"Vynox Men's Wear",stat:'+118%',label:'Google Visibility',spark:[14,18,20,26,30,32,40,46,52]},
-        {name:'Keystone Fence & Deck',stat:'+176%',label:'Local Search Visibility',spark:[10,20,18,32,28,40,44,54,62]}
-      ]
+      single:{
+        name:'SEO for Local & E-Commerce Businesses',
+        img:'assets/pj-seo.webp',
+        desc:'Handled SEO for three live client websites — fixing technical issues, improving on-page content, and building the kind of search visibility that brings in enquiries without spending on ads every month. Results take time, but they stick.',
+        overlay:['SEO','Analytics'],
+        tags:['SEO','On-Page','Technical']
+      }
     }
   };
   /* ================================================================ */
@@ -1700,12 +1733,8 @@ footer{background:var(--bg1);border-top:1px solid var(--glass-b);position:relati
   var EXT='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg>';
   function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;');}
 
-  function spark(p){
-    var w=200,h=56,max=Math.max.apply(null,p),step=w/(p.length-1);
-    var pts=p.map(function(v,i){return (i*step).toFixed(1)+','+(h-4-(v/max)*(h-10)).toFixed(1);});
-    return '<svg class="pf-spark" viewBox="0 0 '+w+' '+h+'" preserveAspectRatio="none" aria-hidden="true">'+
-      '<polygon class="a" points="0,'+h+' '+pts.join(' ')+' '+w+','+h+'"/><polyline class="l" points="'+pts.join(' ')+'"/></svg>';
-  }
+  var ARROW='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
+  var FILE='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8zM14 3v5h5M9 13h6M9 17h6"/></svg>';
 
   var CARD={
     website:function(i,dup){
@@ -1718,21 +1747,33 @@ footer{background:var(--bg1);border-top:1px solid var(--glass-b);position:relati
         '<img class="pf-img" src="'+esc(i.img)+'" alt="'+esc(i.name)+' poster design" loading="lazy" decoding="async">'+
         '<span class="pf-name">'+esc(i.name)+'</span></a>';
     },
-    seo:function(i,dup){
-      return '<a class="pf-card pf-seo" href="#services" data-open="openSeoShowcase"'+(dup?' tabindex="-1"':'')+'><span class="pf-name">'+esc(i.name)+'</span><p class="pf-stat">'+esc(i.stat)+'</p><p class="pf-metric">'+esc(i.label)+'</p>'+spark(i.spark)+'</a>';
+    seo:function(f){
+      var ic={SEO:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3v18h18M7 15l4-4 3 3 5-6"/></svg>',
+              'On-Page':'<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>',
+              Technical:'<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1L7 17M17 7l2.1-2.1"/></svg>'};
+      return '<article class="pf-seo"><div class="pf-seo-img"><img class="pf-img" src="'+esc(f.img)+'" alt="SEO analytics report seen through a magnifying glass" loading="lazy" decoding="async">'+
+        '<div class="pf-tags">'+f.overlay.map(function(t){return '<span class="pf-tag">'+esc(t)+'</span>';}).join('')+'</div></div>'+
+        '<div class="pf-sb"><h4 class="pf-st">'+esc(f.name)+'</h4><p class="pf-sd">'+esc(f.desc)+'</p>'+
+        '<div class="pf-chips">'+f.tags.map(function(t){return '<span class="pf-chip">'+(ic[t]||'')+esc(t)+'</span>';}).join('')+'</div>'+
+        '<div class="pf-acts"><a class="pf-sbtn pri" href="#services" data-open="openSeoShowcase">'+ARROW+'View Project</a>'+
+        '<a class="pf-sbtn sec" href="#services" data-open="openSeoShowcase">'+FILE+'Case Study</a></div></div></article>';
     }
   };
 
   function group(key){
-    var g=PROJECTS[key];
-    var reps=Math.max(1,Math.ceil(4/g.items.length)),list=[];
-    for(var r=0;r<reps;r++)list=list.concat(g.items);
-    function set(dup){return list.map(function(i){return '<div class="pf-item'+(dup?' pf-dup':'')+'"'+(dup?' aria-hidden="true"':'')+'>'+CARD[key](i,dup)+'</div>';}).join('');}
+    var g=PROJECTS[key],body;
+    if(g.single){
+      body='<div class="pf-single">'+CARD[key](g.single)+'</div>';          /* one static card, no animation */
+    }else{
+      var reps=Math.max(1,Math.ceil(4/g.items.length)),list=[];
+      for(var r=0;r<reps;r++)list=list.concat(g.items);
+      var set=function(dup){return list.map(function(i){return '<div class="pf-item'+(dup?' pf-dup':'')+'"'+(dup?' aria-hidden="true"':'')+'>'+CARD[key](i,dup,g)+'</div>';}).join('');};
+      body='<div class="pf-row pf-row-'+key+'"><div class="pf-track" style="--dur:'+(list.length*10)+'s">'+set(false)+set(true)+'</div></div>';
+    }
     return '<div class="pf-group">'+
       '<div class="pf-gh"><div class="pf-gl"><span class="pf-tile"><svg viewBox="0 0 24 24" aria-hidden="true">'+g.icon+'</svg></span>'+
       '<div><h3 class="pf-gt">'+esc(g.title)+'</h3><p class="pf-gd">'+esc(g.desc)+'</p></div></div>'+
-      '<a class="pf-btn" href="#services" data-open="'+g.open+'">'+esc(g.cta)+' &rarr;</a></div>'+
-      '<div class="pf-row"><div class="pf-track" style="--dur:'+(list.length*10)+'s">'+set(false)+set(true)+'</div></div></div>';
+      '<a class="pf-btn" href="#services" data-open="'+g.open+'">'+esc(g.cta)+' &rarr;</a></div>'+body+'</div>';
   }
 
   var root=document.getElementById('pf-groups');
@@ -2560,136 +2601,55 @@ footer{background:var(--bg1);border-top:1px solid var(--glass-b);position:relati
   <div class="ps-topbar">
     <div class="ps-brand">Praveen<span style="background:var(--grad);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text">.</span> <span style="color:var(--t3);font-weight:500;font-size:.85rem;margin-left:.4rem">— Social Media &amp; Poster Design Showcase</span></div>
     <div class="ps-tabs" id="desTabs">
-      <button class="ps-tab act" onclick="switchDesignTab(0,this)"><i class="fas fa-ad ic ic-rectangle-ad" style="margin-right:.4rem" aria-hidden="true"><svg viewBox="0 0 576 512"><use href="#i-rectangle-ad"/></svg></i><span class="ps-tl">Promo Banners</span><span class="ps-ts">Banners</span></button>
-      <button class="ps-tab" onclick="switchDesignTab(1,this)"><i class="fas fa-box-open ic ic-box-open" style="margin-right:.4rem" aria-hidden="true"><svg viewBox="0 0 640 512"><use href="#i-box-open"/></svg></i><span class="ps-tl">Product Ads</span><span class="ps-ts">Product Ads</span></button>
-      <button class="ps-tab" onclick="switchDesignTab(2,this)"><i class="fab fa-instagram ic ic-b-instagram" style="margin-right:.4rem" aria-hidden="true"><svg viewBox="0 0 448 512"><use href="#i-b-instagram"/></svg></i><span class="ps-tl">Story Templates</span><span class="ps-ts">Stories</span></button>
+      <button class="ps-tab act" onclick="switchDesignTab(0,this)"><i class="fas fa-box-open ic ic-box-open" style="margin-right:.4rem" aria-hidden="true"><svg viewBox="0 0 640 512"><use href="#i-box-open"/></svg></i><span class="ps-tl">Product Ads</span><span class="ps-ts">Product Ads</span></button>
+      <button class="ps-tab" onclick="switchDesignTab(1,this)"><i class="fab fa-instagram ic ic-b-instagram" style="margin-right:.4rem" aria-hidden="true"><svg viewBox="0 0 448 512"><use href="#i-b-instagram"/></svg></i><span class="ps-tl">Story Templates</span><span class="ps-ts">Stories</span></button>
+      <button class="ps-tab" onclick="switchDesignTab(2,this)"><i class="fas fa-ad ic ic-rectangle-ad" style="margin-right:.4rem" aria-hidden="true"><svg viewBox="0 0 576 512"><use href="#i-rectangle-ad"/></svg></i><span class="ps-tl">Promo Banners</span><span class="ps-ts">Banners</span></button>
     </div>
     <button class="ps-close" onclick="closeDesignShowcase()" title="Close"><i class="fas fa-times ic ic-xmark" aria-hidden="true"><svg viewBox="0 0 384 512"><use href="#i-xmark"/></svg></i></button>
   </div>
 
   <div class="ps-body" id="desBody">
 
-    <!-- PANEL 0 — Business Promotional Banner Campaign -->
+    <!-- PANEL 0 — Product Advertisement Creative Series -->
     <div class="pp-panel act" id="des-panel0">
-
-      <!-- Hero -->
-      <div class="pp-hero paid-ads-hero" style="background:linear-gradient(135deg,#0a0f1c 0%,#17284a 50%,#0b1420 100%)">
-        <div class="pp-hero-overlay"></div>
-        <div class="pp-hero-content">
-          <div class="pp-eyebrow"><i class="fas fa-paint-brush ic ic-paintbrush" aria-hidden="true"><svg viewBox="0 0 576 512"><use href="#i-paintbrush"/></svg></i> Creative Design · Promotional Banners</div>
-          <h2 class="pp-title">Business Promotional <span>Banner Campaign</span></h2>
-          <p class="pp-subtitle">Created a promotional marketing campaign for local businesses featuring modern banner advertisements, seasonal offers, and customer-focused promotional posters designed for social media and online advertising platforms.</p>
-          <div class="pp-tags">
-            <span class="pp-tag"><i class="fas fa-bullhorn ic ic-bullhorn" style="margin-right:.3rem" aria-hidden="true"><svg viewBox="0 0 512 512"><use href="#i-bullhorn"/></svg></i>Promo Banners</span>
-            <span class="pp-tag"><i class="fab fa-instagram ic ic-b-instagram" style="margin-right:.3rem" aria-hidden="true"><svg viewBox="0 0 448 512"><use href="#i-b-instagram"/></svg></i>Social Media</span>
-            <span class="pp-tag"><i class="fas fa-store ic ic-store" style="margin-right:.3rem" aria-hidden="true"><svg viewBox="0 0 576 512"><use href="#i-store"/></svg></i>Local Business</span>
-            <span class="pp-tag"><i class="fas fa-layer-group ic ic-layer-group" style="margin-right:.3rem" aria-hidden="true"><svg viewBox="0 0 576 512"><use href="#i-layer-group"/></svg></i>Brand Identity</span>
-          </div>
-        </div>
-      </div>
-
-      <div class="pp-wrap">
-        <!-- Stats -->
-        <div class="pp-stats">
-          <div class="pp-stat"><div class="pp-stat-val">6+</div><div class="pp-stat-lbl">Banner Designs</div></div>
-          <div class="pp-stat"><div class="pp-stat-val">6</div><div class="pp-stat-lbl">Logo Designs</div></div>
-          <div class="pp-stat"><div class="pp-stat-val">100%</div><div class="pp-stat-lbl">Client Satisfaction</div></div>
-          <div class="pp-stat"><div class="pp-stat-val">Multi</div><div class="pp-stat-lbl">Platform Ready</div></div>
-        </div>
-
-        <!-- Main Image Block -->
-        <div class="pp-full">
-          <div class="pp-badge"><i class="fas fa-images ic ic-images" aria-hidden="true"><svg viewBox="0 0 576 512"><use href="#i-images"/></svg></i> Campaign Creative Gallery — Business Promotional Banners &amp; Logo Designs</div>
-
-          <div class="pds-block">
-            <div class="pds-label-row">
-              <span class="pds-platform-badge pds-meta"><i class="fas fa-ad ic ic-rectangle-ad" aria-hidden="true"><svg viewBox="0 0 576 512"><use href="#i-rectangle-ad"/></svg></i>&nbsp; Promotional Banners</span>
-              <span class="pds-platform-badge pds-google"><i class="fas fa-id-card ic ic-id-card" aria-hidden="true"><svg viewBox="0 0 576 512"><use href="#i-id-card"/></svg></i>&nbsp; Logo Designs</span>
-            </div>
-            <div class="pds-title" style="margin-bottom:1rem">Business Promotional Banner Campaign</div>
-            <div class="pds-img-wrap">
-              <img decoding="async" loading="lazy" data-src="assets/project.png" alt="Business Promotional Banners and Logo Designs" class="pds-img" style="object-fit:contain;background:#f8f9fb">
-            </div>
-            <p class="pds-desc">Created a comprehensive promotional marketing campaign featuring modern banner advertisements for local businesses. Designs include business growth ads, fresh grocery delivery banners, discount offer creatives, and six professional logo identities across various industries — all optimised for social media, WhatsApp marketing, and digital advertising platforms.</p>
-            <div class="pds-metrics">
-              <div class="pds-metric"><span class="pds-metric-val">Banners</span><span class="pds-metric-lbl">Business Growth Ads</span></div>
-              <div class="pds-metric"><span class="pds-metric-val">6 Logos</span><span class="pds-metric-lbl">Brand Identities</span></div>
-              <div class="pds-metric"><span class="pds-metric-val">Multi</span><span class="pds-metric-lbl">Platform Optimised</span></div>
-              <div class="pds-metric"><span class="pds-metric-val">100%</span><span class="pds-metric-lbl">Custom Designs</span></div>
-            </div>
-          </div>
-
-          <!-- Highlights -->
-          <div class="pp-full" style="margin-top:1.5rem">
-            <div class="pp-sh"><div class="pp-sh-ic"><i class="fas fa-star ic ic-star" aria-hidden="true"><svg viewBox="0 0 576 512"><use href="#i-star"/></svg></i></div><h3>Project Highlights</h3></div>
-            <div class="pp-2col">
-              <div class="pp-features">
-                <div class="pp-feat"><div class="pp-feat-ic"><i class="fas fa-chart-line ic ic-chart-line" aria-hidden="true"><svg viewBox="0 0 512 512"><use href="#i-chart-line"/></svg></i></div><div class="pp-feat-txt"><h4>Business Growth Advertisement Banner</h4><p>Modern LinkedIn/social-style banner with professional photography, digital marketing messaging, and bold CTAs to attract new clients.</p></div></div>
-                <div class="pp-feat"><div class="pp-feat-ic"><i class="fas fa-store ic ic-store" aria-hidden="true"><svg viewBox="0 0 576 512"><use href="#i-store"/></svg></i></div><div class="pp-feat-txt"><h4>Grocery Delivery Promotional Poster</h4><p>Vibrant green-themed delivery banner with fresh produce imagery, discount badges, and clear contact details for local grocery brands.</p></div></div>
-                <div class="pp-feat"><div class="pp-feat-ic"><i class="fab fa-whatsapp ic ic-b-whatsapp" aria-hidden="true"><svg viewBox="0 0 448 512"><use href="#i-b-whatsapp"/></svg></i></div><div class="pp-feat-txt"><h4>WhatsApp &amp; Instagram Marketing Visuals</h4><p>Compact, high-impact promotional creatives sized and styled for WhatsApp broadcasts and Instagram feed posts with strong visual hierarchy.</p></div></div>
-              </div>
-              <div class="pp-features">
-                <div class="pp-feat"><div class="pp-feat-ic"><i class="fas fa-lightbulb ic ic-lightbulb" aria-hidden="true"><svg viewBox="0 0 384 512"><use href="#i-lightbulb"/></svg></i></div><div class="pp-feat-txt"><h4>Brand That Stands Out Banner</h4><p>Dark-themed branding banner with kinetic lightbulb graphic — designed to attract creative industry clients and agency leads.</p></div></div>
-                <div class="pp-feat"><div class="pp-feat-ic"><i class="fas fa-id-card ic ic-id-card" aria-hidden="true"><svg viewBox="0 0 576 512"><use href="#i-id-card"/></svg></i></div><div class="pp-feat-txt"><h4>Six Logo Identities</h4><p>Velocity Fitness, Natureza Organic Store, PixelCraft Creative Studio, BuildWell Constructions, Brew Haven, and Technova Solutions — each with distinct visual character.</p></div></div>
-                <div class="pp-feat"><div class="pp-feat-ic"><i class="fas fa-bullseye ic ic-bullseye" aria-hidden="true"><svg viewBox="0 0 512 512"><use href="#i-bullseye"/></svg></i></div><div class="pp-feat-txt"><h4>Design Goal &amp; Outcome</h4><p>Build visually attractive promotional materials that quickly communicate offers and increase customer engagement — delivering improved brand presentation optimised for digital marketing campaigns.</p></div></div>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <!-- CTA -->
-        <div class="pp-ctas">
-          <p>Need professional promotional banners or brand identity design for your business? Let's create visuals that convert.</p>
-          <div class="pp-cta-btns">
-            <a href="#contact" onclick="closeDesignShowcase()" class="btn-glow"><i class="fas fa-paper-plane ic ic-paper-plane" aria-hidden="true"><svg viewBox="0 0 512 512"><use href="#i-paper-plane"/></svg></i>Get a Design Quote</a>
-            <button onclick="closeDesignShowcase()" class="btn-outline"><i class="fas fa-arrow-left ic ic-arrow-left" aria-hidden="true"><svg viewBox="0 0 448 512"><use href="#i-arrow-left"/></svg></i>Back to Projects</button>
-          </div>
-        </div>
-      </div>
-    </div><!-- /des-panel0 -->
-
-    <!-- PANEL 1 — Product Advertisement Creative Series -->
-    <div class="pp-panel" id="des-panel1">
 
       <div class="pp-hero paid-ads-hero" style="background:linear-gradient(135deg,#0a1628 0%,#1a2a4a 50%,#0d2233 100%)">
         <div class="pp-hero-overlay"></div>
         <div class="pp-hero-content">
           <div class="pp-eyebrow"><i class="fas fa-box-open ic ic-box-open" aria-hidden="true"><svg viewBox="0 0 640 512"><use href="#i-box-open"/></svg></i> Creative Design · Product Advertisements</div>
           <h2 class="pp-title">Product Advertisement <span>Creative Series</span></h2>
-          <p class="pp-subtitle">Developed premium-quality product advertisement creatives for beauty and electronics brands focused on improving product visibility and creating visually compelling social media advertisements.</p>
+          <p class="pp-subtitle">Developed a series of premium product advertisement creatives for skincare, audio, wearable, coffee and footwear brands, built to make each product stand out and turn scrolling into clicks on Instagram and Meta ads.</p>
           <div class="pp-tags">
             <span class="pp-tag"><i class="fas fa-leaf ic ic-leaf" style="margin-right:.3rem" aria-hidden="true"><svg viewBox="0 0 512 512"><use href="#i-leaf"/></svg></i>Skincare</span>
             <span class="pp-tag"><i class="fas fa-headphones ic ic-headphones" style="margin-right:.3rem" aria-hidden="true"><svg viewBox="0 0 512 512"><use href="#i-headphones"/></svg></i>Electronics</span>
-            <span class="pp-tag"><i class="fab fa-instagram ic ic-b-instagram" style="margin-right:.3rem" aria-hidden="true"><svg viewBox="0 0 448 512"><use href="#i-b-instagram"/></svg></i>Meta Ads Ready</span>
-            <span class="pp-tag"><i class="fas fa-shopping-bag ic ic-bag-shopping" style="margin-right:.3rem" aria-hidden="true"><svg viewBox="0 0 448 512"><use href="#i-bag-shopping"/></svg></i>E-Commerce</span>
+            <span class="pp-tag"><i class="fab fa-instagram ic ic-b-instagram" style="margin-right:.3rem" aria-hidden="true"><svg viewBox="0 0 448 512"><use href="#i-b-instagram"/></svg></i>Lifestyle</span>
+            <span class="pp-tag"><i class="fas fa-shopping-bag ic ic-bag-shopping" style="margin-right:.3rem" aria-hidden="true"><svg viewBox="0 0 448 512"><use href="#i-bag-shopping"/></svg></i>Meta Ads Ready</span>
           </div>
         </div>
       </div>
 
       <div class="pp-wrap">
         <div class="pp-stats">
-          <div class="pp-stat"><div class="pp-stat-val">2</div><div class="pp-stat-lbl">Product Campaigns</div></div>
+          <div class="pp-stat"><div class="pp-stat-val">5</div><div class="pp-stat-lbl">Product Ads</div></div>
+          <div class="pp-stat"><div class="pp-stat-val">4:5</div><div class="pp-stat-lbl">Feed-Ready Format</div></div>
           <div class="pp-stat"><div class="pp-stat-val">Premium</div><div class="pp-stat-lbl">Ad Quality</div></div>
-          <div class="pp-stat"><div class="pp-stat-val">High</div><div class="pp-stat-lbl">Conversion Style</div></div>
           <div class="pp-stat"><div class="pp-stat-val">Meta</div><div class="pp-stat-lbl">Ads Optimised</div></div>
         </div>
 
         <div class="pp-full">
-          <div class="pp-badge"><i class="fas fa-images ic ic-images" aria-hidden="true"><svg viewBox="0 0 576 512"><use href="#i-images"/></svg></i> Product Advertisement Creatives — Beauty &amp; Electronics</div>
+          <div class="pp-badge"><i class="fas fa-images ic ic-images" aria-hidden="true"><svg viewBox="0 0 576 512"><use href="#i-images"/></svg></i> Product Advertisement Creatives — 5 Product Categories</div>
 
           <div class="pds-block">
             <div class="pds-label-row">
-              <span class="pds-platform-badge pds-meta"><i class="fas fa-leaf ic ic-leaf" aria-hidden="true"><svg viewBox="0 0 512 512"><use href="#i-leaf"/></svg></i>&nbsp; Skincare · Electronics</span>
+              <span class="pds-platform-badge pds-meta"><i class="fas fa-leaf ic ic-leaf" aria-hidden="true"><svg viewBox="0 0 512 512"><use href="#i-leaf"/></svg></i>&nbsp; Skincare · Electronics · Lifestyle</span>
               <span class="pds-platform-badge pds-google"><i class="fab fa-instagram ic ic-b-instagram" aria-hidden="true"><svg viewBox="0 0 448 512"><use href="#i-b-instagram"/></svg></i>&nbsp; Meta Ads Ready</span>
             </div>
             <div class="pds-title" style="margin-bottom:1rem">Product Advertisement Creative Series</div>
-            <div class="pds-img-wrap">
-              <img decoding="async" loading="lazy" data-src="assets/design-3.png" alt="Product Advertisement Creatives" class="pds-img" style="object-fit:contain;background:#f0ede8">
-            </div>
-            <p class="pds-desc">Developed two premium product advertisement creatives targeting different market segments. The skincare ad uses warm earthy tones with clean typography to convey natural trust signals, while the wireless earbuds ad uses a bold dark tech aesthetic with glowing accents to communicate power and modernity — both designed to maximise engagement on Instagram and Meta ad placements.</p>
+            <div class="dg-grid dg-ads"><figure class="dg-item"><div class="dg-frame"><img decoding="async" loading="lazy" data-src="assets/ad-skincare.webp" alt="Skincare serum product advertisement with natural botanical styling" class="dg-img"></div><figcaption>Skincare Serum Ad</figcaption></figure><figure class="dg-item"><div class="dg-frame"><img decoding="async" loading="lazy" data-src="assets/ad-earbuds.webp" alt="Wireless earbuds product advertisement on a dark tech background" class="dg-img"></div><figcaption>Wireless Earbuds Ad</figcaption></figure><figure class="dg-item"><div class="dg-frame"><img decoding="async" loading="lazy" data-src="assets/ad-smartwatch.webp" alt="Fitness smartwatch product advertisement" class="dg-img"></div><figcaption>Smartwatch Ad</figcaption></figure><figure class="dg-item"><div class="dg-frame"><img decoding="async" loading="lazy" data-src="assets/ad-coffee.webp" alt="Artisanal coffee product advertisement with warm editorial styling" class="dg-img"></div><figcaption>Artisanal Coffee Ad</figcaption></figure><figure class="dg-item"><div class="dg-frame"><img decoding="async" loading="lazy" data-src="assets/ad-shoes.webp" alt="Running shoes product advertisement on a running track" class="dg-img"></div><figcaption>Running Shoes Ad</figcaption></figure></div>
+            <p class="pds-desc">Developed five product advertisement creatives for five different product categories. Each ad is built around one hero product, a short headline, a few key feature callouts and one clear call to action, so the message lands in seconds on Instagram and Meta ad placements. The skincare ad uses soft natural tones, the earbuds and smartwatch ads use a bold dark tech look, the coffee ad uses warm editorial styling and the running-shoe ad uses high-energy colour.</p>
             <div class="pds-metrics">
-              <div class="pds-metric"><span class="pds-metric-val">Skincare</span><span class="pds-metric-lbl">Face Serum Campaign</span></div>
-              <div class="pds-metric"><span class="pds-metric-val">Audio</span><span class="pds-metric-lbl">Earbuds Ad Creative</span></div>
+              <div class="pds-metric"><span class="pds-metric-val">5 Ads</span><span class="pds-metric-lbl">Product Creatives</span></div>
+              <div class="pds-metric"><span class="pds-metric-val">5 Niches</span><span class="pds-metric-lbl">Skin, Audio, Watch, Coffee, Shoes</span></div>
               <div class="pds-metric"><span class="pds-metric-val">High</span><span class="pds-metric-lbl">Conversion Design</span></div>
               <div class="pds-metric"><span class="pds-metric-val">Mobile</span><span class="pds-metric-lbl">First Optimised</span></div>
             </div>
@@ -2699,12 +2659,13 @@ footer{background:var(--bg1);border-top:1px solid var(--glass-b);position:relati
             <div class="pp-sh"><div class="pp-sh-ic"><i class="fas fa-star ic ic-star" aria-hidden="true"><svg viewBox="0 0 576 512"><use href="#i-star"/></svg></i></div><h3>Project Highlights</h3></div>
             <div class="pp-2col">
               <div class="pp-features">
-                <div class="pp-feat"><div class="pp-feat-ic"><i class="fas fa-leaf ic ic-leaf" aria-hidden="true"><svg viewBox="0 0 512 512"><use href="#i-leaf"/></svg></i></div><div class="pp-feat-txt"><h4>Skincare Product Advertisement</h4><p>Elegant natural-toned ad for Glow Face Serum — featuring trust badges (paraben free, 100% natural, dermotologically tested) and a clear shop-now CTA driving conversions.</p></div></div>
-                <div class="pp-feat"><div class="pp-feat-ic"><i class="fas fa-headphones ic ic-headphones" aria-hidden="true"><svg viewBox="0 0 512 512"><use href="#i-headphones"/></svg></i></div><div class="pp-feat-txt"><h4>Wireless Earbuds Promotional Creative</h4><p>High-tech dark-theme ad for Soundrock earbuds — with Bluetooth 5.3 feature callouts, water resistance badge, and 30H battery highlight for audiophile audiences.</p></div></div>
+                <div class="pp-feat"><div class="pp-feat-ic"><i class="fas fa-leaf ic ic-leaf" aria-hidden="true"><svg viewBox="0 0 512 512"><use href="#i-leaf"/></svg></i></div><div class="pp-feat-txt"><h4>Skincare &amp; Beauty Advertisement</h4><p>Soft, natural-toned ad with clean typography, trust badges (100% vegan, paraben free, dermatologically tested) and a clear Shop Now button.</p></div></div>
+                <div class="pp-feat"><div class="pp-feat-ic"><i class="fas fa-headphones ic ic-headphones" aria-hidden="true"><svg viewBox="0 0 512 512"><use href="#i-headphones"/></svg></i></div><div class="pp-feat-txt"><h4>Tech &amp; Wearable Advertisements</h4><p>Dark, high-contrast ads for wireless earbuds and a fitness smartwatch, with feature callouts such as Bluetooth 5.3, 30-hour playtime, GPS tracking and 14-day battery.</p></div></div>
+                <div class="pp-feat"><div class="pp-feat-ic"><i class="fas fa-chart-bar ic ic-chart-bar" aria-hidden="true"><svg viewBox="0 0 512 512"><use href="#i-chart-bar"/></svg></i></div><div class="pp-feat-txt"><h4>Coffee &amp; Footwear Advertisements</h4><p>A warm, premium single-origin coffee ad and a high-energy running-shoe ad, each built around one hero product and one clear offer.</p></div></div>
               </div>
               <div class="pp-features">
-                <div class="pp-feat"><div class="pp-feat-ic"><i class="fas fa-chart-bar ic ic-chart-bar" aria-hidden="true"><svg viewBox="0 0 512 512"><use href="#i-chart-bar"/></svg></i></div><div class="pp-feat-txt"><h4>Design Goal</h4><p>Create attention-grabbing product visuals that improve engagement and strengthen product presentation for paid advertising campaigns across social media and e-commerce platforms.</p></div></div>
-                <div class="pp-feat"><div class="pp-feat-ic"><i class="fas fa-trophy ic ic-trophy" aria-hidden="true"><svg viewBox="0 0 576 512"><use href="#i-trophy"/></svg></i></div><div class="pp-feat-txt"><h4>Outcome</h4><p>Produced high-conversion style creatives optimised for social media marketing and e-commerce promotions — ready to deploy directly in Meta Ads and Instagram campaigns.</p></div></div>
+                <div class="pp-feat"><div class="pp-feat-ic"><i class="fas fa-trophy ic ic-trophy" aria-hidden="true"><svg viewBox="0 0 576 512"><use href="#i-trophy"/></svg></i></div><div class="pp-feat-txt"><h4>Design Goal</h4><p>Create attention-grabbing product visuals that improve engagement and strengthen product presentation for paid advertising on social media and e-commerce platforms.</p></div></div>
+                <div class="pp-feat"><div class="pp-feat-ic"><i class="fas fa-leaf ic ic-leaf" aria-hidden="true"><svg viewBox="0 0 512 512"><use href="#i-leaf"/></svg></i></div><div class="pp-feat-txt"><h4>Outcome</h4><p>High-conversion style creatives in a 4:5 feed format, ready to use directly in Meta Ads and Instagram campaigns.</p></div></div>
               </div>
             </div>
           </div>
@@ -2718,17 +2679,17 @@ footer{background:var(--bg1);border-top:1px solid var(--glass-b);position:relati
           </div>
         </div>
       </div>
-    </div><!-- /des-panel1 -->
+    </div><!-- /des-panel0 -->
 
-    <!-- PANEL 2 — Instagram Story Marketing Templates -->
-    <div class="pp-panel" id="des-panel2">
+    <!-- PANEL 1 — Instagram Story Marketing Templates -->
+    <div class="pp-panel" id="des-panel1">
 
       <div class="pp-hero paid-ads-hero" style="background:linear-gradient(135deg,#0b1220 0%,#16233f 50%,#09090b 100%)">
         <div class="pp-hero-overlay"></div>
         <div class="pp-hero-content">
           <div class="pp-eyebrow"><i class="fab fa-instagram ic ic-b-instagram" aria-hidden="true"><svg viewBox="0 0 448 512"><use href="#i-b-instagram"/></svg></i> Creative Design · Story Templates</div>
           <h2 class="pp-title">Instagram Story <span>Marketing Templates</span></h2>
-          <p class="pp-subtitle">Designed a collection of reusable Instagram story templates for fashion, food, travel, fitness, and promotional marketing campaigns — helping businesses maintain consistent and visually appealing social media activity.</p>
+          <p class="pp-subtitle">Designed a collection of reusable Instagram story templates for fashion, fitness, healthy food, travel and home interiors, helping businesses keep their social media consistent and visually appealing.</p>
           <div class="pp-tags">
             <span class="pp-tag"><i class="fas fa-tshirt ic ic-shirt" style="margin-right:.3rem" aria-hidden="true"><svg viewBox="0 0 640 512"><use href="#i-shirt"/></svg></i>Fashion</span>
             <span class="pp-tag"><i class="fas fa-utensils ic ic-utensils" style="margin-right:.3rem" aria-hidden="true"><svg viewBox="0 0 448 512"><use href="#i-utensils"/></svg></i>Food</span>
@@ -2740,9 +2701,9 @@ footer{background:var(--bg1);border-top:1px solid var(--glass-b);position:relati
 
       <div class="pp-wrap">
         <div class="pp-stats">
-          <div class="pp-stat"><div class="pp-stat-val">8+</div><div class="pp-stat-lbl">Story Templates</div></div>
+          <div class="pp-stat"><div class="pp-stat-val">5</div><div class="pp-stat-lbl">Story Templates</div></div>
           <div class="pp-stat"><div class="pp-stat-val">5</div><div class="pp-stat-lbl">Niche Categories</div></div>
-          <div class="pp-stat"><div class="pp-stat-val">Mobile</div><div class="pp-stat-lbl">First Design</div></div>
+          <div class="pp-stat"><div class="pp-stat-val">9:16</div><div class="pp-stat-lbl">Mobile-First Format</div></div>
           <div class="pp-stat"><div class="pp-stat-val">Reusable</div><div class="pp-stat-lbl">Template System</div></div>
         </div>
 
@@ -2755,15 +2716,13 @@ footer{background:var(--bg1);border-top:1px solid var(--glass-b);position:relati
               <span class="pds-platform-badge pds-google"><i class="fas fa-layer-group ic ic-layer-group" aria-hidden="true"><svg viewBox="0 0 576 512"><use href="#i-layer-group"/></svg></i>&nbsp; Reusable Templates</span>
             </div>
             <div class="pds-title" style="margin-bottom:1rem">Instagram Story Marketing Template Collection</div>
-            <div class="pds-img-wrap">
-              <img decoding="async" loading="lazy" data-src="assets/design-4.png" alt="Instagram Story Marketing Templates" class="pds-img" style="object-fit:contain;background:#1a1a2e">
-            </div>
-            <p class="pds-desc">Designed a diverse collection of mobile-first Instagram story templates spanning eight visual styles and five business niches — New Arrival fashion, Special Offer, Today's Special food promo, Time to Travel, Business Growth, Stay Fit Fitness, New Collection, and Weekend Sale. Each template uses bold typography, high-contrast imagery, and strong CTAs to maximise swipe-up engagement and audience interaction.</p>
+            <div class="dg-grid dg-stories"><figure class="dg-item"><div class="dg-frame"><img decoding="async" loading="lazy" data-src="assets/story-fashion.webp" alt="Fashion new arrivals Instagram story template" class="dg-img"></div><figcaption>Fashion · New Arrivals</figcaption></figure><figure class="dg-item"><div class="dg-frame"><img decoding="async" loading="lazy" data-src="assets/story-fitness.webp" alt="Fitness and gym Instagram story template" class="dg-img"></div><figcaption>Fitness · Gym</figcaption></figure><figure class="dg-item"><div class="dg-frame"><img decoding="async" loading="lazy" data-src="assets/story-food.webp" alt="Healthy food delivery Instagram story template" class="dg-img"></div><figcaption>Healthy Food</figcaption></figure><figure class="dg-item"><div class="dg-frame"><img decoding="async" loading="lazy" data-src="assets/story-travel.webp" alt="Travel and tours Instagram story template" class="dg-img"></div><figcaption>Travel · Explore</figcaption></figure><figure class="dg-item"><div class="dg-frame"><img decoding="async" loading="lazy" data-src="assets/story-interior.webp" alt="Home interior summer sale Instagram story template" class="dg-img"></div><figcaption>Home Interior</figcaption></figure></div>
+            <p class="pds-desc">Designed five mobile-first Instagram story templates across five business niches: fashion new arrivals, fitness and gym, healthy food delivery, travel packages and home interiors. Each template uses bold typography, strong photography and a clear swipe-up call to action, in a full-screen 9:16 format that can be reused for regular promotions.</p>
             <div class="pds-metrics">
-              <div class="pds-metric"><span class="pds-metric-val">Fashion</span><span class="pds-metric-lbl">New Arrivals &amp; Sales</span></div>
-              <div class="pds-metric"><span class="pds-metric-val">Food</span><span class="pds-metric-lbl">Restaurant Promos</span></div>
-              <div class="pds-metric"><span class="pds-metric-val">Travel</span><span class="pds-metric-lbl">Destination Stories</span></div>
-              <div class="pds-metric"><span class="pds-metric-val">Fitness</span><span class="pds-metric-lbl">Motivation Stories</span></div>
+              <div class="pds-metric"><span class="pds-metric-val">Fashion</span><span class="pds-metric-lbl">New Arrivals &amp; Offers</span></div>
+              <div class="pds-metric"><span class="pds-metric-val">Fitness</span><span class="pds-metric-lbl">Trial &amp; Membership Promos</span></div>
+              <div class="pds-metric"><span class="pds-metric-val">Food</span><span class="pds-metric-lbl">Healthy Meal Delivery</span></div>
+              <div class="pds-metric"><span class="pds-metric-val">Travel</span><span class="pds-metric-lbl">Packages &amp; Tours</span></div>
             </div>
           </div>
 
@@ -2771,14 +2730,15 @@ footer{background:var(--bg1);border-top:1px solid var(--glass-b);position:relati
             <div class="pp-sh"><div class="pp-sh-ic"><i class="fas fa-star ic ic-star" aria-hidden="true"><svg viewBox="0 0 576 512"><use href="#i-star"/></svg></i></div><h3>Project Highlights</h3></div>
             <div class="pp-2col">
               <div class="pp-features">
-                <div class="pp-feat"><div class="pp-feat-ic"><i class="fas fa-tshirt ic ic-shirt" aria-hidden="true"><svg viewBox="0 0 640 512"><use href="#i-shirt"/></svg></i></div><div class="pp-feat-txt"><h4>Fashion Sale Stories</h4><p>New Arrival and Special Offer templates with lifestyle photography, percentage off badges, and shop-now CTAs — designed for clothing and footwear brands.</p></div></div>
-                <div class="pp-feat"><div class="pp-feat-ic"><i class="fas fa-utensils ic ic-utensils" aria-hidden="true"><svg viewBox="0 0 448 512"><use href="#i-utensils"/></svg></i></div><div class="pp-feat-txt"><h4>Restaurant Promotion Templates</h4><p>Today's Special food story with appetising imagery and order-now CTA — perfect for restaurants, cafes, and cloud kitchens running daily promotions.</p></div></div>
-                <div class="pp-feat"><div class="pp-feat-ic"><i class="fas fa-plane ic ic-plane" aria-hidden="true"><svg viewBox="0 0 576 512"><use href="#i-plane"/></svg></i></div><div class="pp-feat-txt"><h4>Travel Marketing Stories</h4><p>Time to Travel template with tropical destination photography, book-now CTA, and adventure messaging for travel agencies and lifestyle brands.</p></div></div>
+                <div class="pp-feat"><div class="pp-feat-ic"><i class="fas fa-tshirt ic ic-shirt" aria-hidden="true"><svg viewBox="0 0 640 512"><use href="#i-shirt"/></svg></i></div><div class="pp-feat-txt"><h4>Fashion New Arrival Story</h4><p>Clean editorial layout with lifestyle photography, an offer tag and a Shop the Collection swipe-up, made for clothing and lifestyle brands.</p></div></div>
+                <div class="pp-feat"><div class="pp-feat-ic"><i class="fas fa-utensils ic ic-utensils" aria-hidden="true"><svg viewBox="0 0 448 512"><use href="#i-utensils"/></svg></i></div><div class="pp-feat-txt"><h4>Fitness &amp; Gym Story</h4><p>Bold headline over athlete photography with a Start Your Free Trial call to action for gyms and fitness coaches.</p></div></div>
+                <div class="pp-feat"><div class="pp-feat-ic"><i class="fas fa-plane ic ic-plane" aria-hidden="true"><svg viewBox="0 0 576 512"><use href="#i-plane"/></svg></i></div><div class="pp-feat-txt"><h4>Healthy Food Story</h4><p>Fresh, light layout with an appetising bowl photo and an Order Now swipe-up for cafes, cloud kitchens and meal-delivery brands.</p></div></div>
+                <div class="pp-feat"><div class="pp-feat-ic"><i class="fas fa-dumbbell ic ic-dumbbell" aria-hidden="true"><svg viewBox="0 0 640 512"><use href="#i-dumbbell"/></svg></i></div><div class="pp-feat-txt"><h4>Travel Marketing Story</h4><p>Scenic photography with an adventure headline and a Book Your Escape button for travel agencies and tour companies.</p></div></div>
               </div>
               <div class="pp-features">
-                <div class="pp-feat"><div class="pp-feat-ic"><i class="fas fa-dumbbell ic ic-dumbbell" aria-hidden="true"><svg viewBox="0 0 640 512"><use href="#i-dumbbell"/></svg></i></div><div class="pp-feat-txt"><h4>Fitness Motivation Stories</h4><p>Stay Fit Stay Strong template with athlete photography, bold motivational typography, and join-now CTA for gyms and fitness coaches.</p></div></div>
-                <div class="pp-feat"><div class="pp-feat-ic"><i class="fas fa-chart-bar ic ic-chart-bar" aria-hidden="true"><svg viewBox="0 0 512 512"><use href="#i-chart-bar"/></svg></i></div><div class="pp-feat-txt"><h4>Design Goal</h4><p>Build ready-to-use story templates that increase audience interaction and improve daily content consistency across diverse business niches.</p></div></div>
-                <div class="pp-feat"><div class="pp-feat-ic"><i class="fas fa-trophy ic ic-trophy" aria-hidden="true"><svg viewBox="0 0 576 512"><use href="#i-trophy"/></svg></i></div><div class="pp-feat-txt"><h4>Outcome</h4><p>Delivered modern mobile-optimized story designs suitable for regular promotional campaigns — fully reusable, multi-niche, and optimised for maximum Instagram audience engagement.</p></div></div>
+                <div class="pp-feat"><div class="pp-feat-ic"><i class="fas fa-chart-bar ic ic-chart-bar" aria-hidden="true"><svg viewBox="0 0 512 512"><use href="#i-chart-bar"/></svg></i></div><div class="pp-feat-txt"><h4>Home Interior Story</h4><p>Calm, minimal layout with a sale badge and a Shop the Collection swipe-up for furniture and interior brands.</p></div></div>
+                <div class="pp-feat"><div class="pp-feat-ic"><i class="fas fa-trophy ic ic-trophy" aria-hidden="true"><svg viewBox="0 0 576 512"><use href="#i-trophy"/></svg></i></div><div class="pp-feat-txt"><h4>Design Goal</h4><p>Build ready-to-use story templates that increase audience interaction and keep daily content consistent across different business niches.</p></div></div>
+                <div class="pp-feat"><div class="pp-feat-ic"><i class="fas fa-tshirt ic ic-shirt" aria-hidden="true"><svg viewBox="0 0 640 512"><use href="#i-shirt"/></svg></i></div><div class="pp-feat-txt"><h4>Outcome</h4><p>Modern mobile-optimised story designs for regular promotional campaigns: reusable, multi-niche and made for Instagram engagement.</p></div></div>
               </div>
             </div>
           </div>
@@ -2786,6 +2746,82 @@ footer{background:var(--bg1);border-top:1px solid var(--glass-b);position:relati
 
         <div class="pp-ctas">
           <p>Need a library of Instagram story templates that keep your social media consistent and conversion-focused? Let's design your template pack.</p>
+          <div class="pp-cta-btns">
+            <a href="#contact" onclick="closeDesignShowcase()" class="btn-glow"><i class="fas fa-paper-plane ic ic-paper-plane" aria-hidden="true"><svg viewBox="0 0 512 512"><use href="#i-paper-plane"/></svg></i>Get a Design Quote</a>
+            <button onclick="closeDesignShowcase()" class="btn-outline"><i class="fas fa-arrow-left ic ic-arrow-left" aria-hidden="true"><svg viewBox="0 0 448 512"><use href="#i-arrow-left"/></svg></i>Back to Projects</button>
+          </div>
+        </div>
+      </div>
+    </div><!-- /des-panel1 -->
+
+    <!-- PANEL 2 — Business Promotional Banner Campaign -->
+    <div class="pp-panel" id="des-panel2">
+
+      <!-- Hero -->
+      <div class="pp-hero paid-ads-hero" style="background:linear-gradient(135deg,#0a0f1c 0%,#17284a 50%,#0b1420 100%)">
+        <div class="pp-hero-overlay"></div>
+        <div class="pp-hero-content">
+          <div class="pp-eyebrow"><i class="fas fa-paint-brush ic ic-paintbrush" aria-hidden="true"><svg viewBox="0 0 576 512"><use href="#i-paintbrush"/></svg></i> Creative Design · Promotional Banners</div>
+          <h2 class="pp-title">Business Promotional <span>Banner Campaign</span></h2>
+          <p class="pp-subtitle">Created promotional banners for local businesses, with clear offers, strong headlines and call-to-action buttons designed for websites, social media and online advertising.</p>
+          <div class="pp-tags">
+            <span class="pp-tag"><i class="fas fa-bullhorn ic ic-bullhorn" style="margin-right:.3rem" aria-hidden="true"><svg viewBox="0 0 512 512"><use href="#i-bullhorn"/></svg></i>Promo Banners</span>
+            <span class="pp-tag"><i class="fab fa-instagram ic ic-b-instagram" style="margin-right:.3rem" aria-hidden="true"><svg viewBox="0 0 448 512"><use href="#i-b-instagram"/></svg></i>Social Media</span>
+            <span class="pp-tag"><i class="fas fa-store ic ic-store" style="margin-right:.3rem" aria-hidden="true"><svg viewBox="0 0 576 512"><use href="#i-store"/></svg></i>Local Business</span>
+            <span class="pp-tag"><i class="fas fa-layer-group ic ic-layer-group" style="margin-right:.3rem" aria-hidden="true"><svg viewBox="0 0 576 512"><use href="#i-layer-group"/></svg></i>Brand Identity</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="pp-wrap">
+        <!-- Stats -->
+        <div class="pp-stats">
+          <div class="pp-stat"><div class="pp-stat-val">3</div><div class="pp-stat-lbl">Banner Designs</div></div>
+          <div class="pp-stat"><div class="pp-stat-val">3</div><div class="pp-stat-lbl">Industries Covered</div></div>
+          <div class="pp-stat"><div class="pp-stat-val">Wide</div><div class="pp-stat-lbl">Banner Format</div></div>
+          <div class="pp-stat"><div class="pp-stat-val">Multi</div><div class="pp-stat-lbl">Platform Ready</div></div>
+        </div>
+
+        <!-- Main Image Block -->
+        <div class="pp-full">
+          <div class="pp-badge"><i class="fas fa-images ic ic-images" aria-hidden="true"><svg viewBox="0 0 576 512"><use href="#i-images"/></svg></i> Campaign Creative Gallery — Business Promotional Banners</div>
+
+          <div class="pds-block">
+            <div class="pds-label-row">
+              <span class="pds-platform-badge pds-meta"><i class="fas fa-ad ic ic-rectangle-ad" aria-hidden="true"><svg viewBox="0 0 576 512"><use href="#i-rectangle-ad"/></svg></i>&nbsp; Promotional Banners</span>
+              <span class="pds-platform-badge pds-google"><i class="fas fa-id-card ic ic-id-card" aria-hidden="true"><svg viewBox="0 0 576 512"><use href="#i-id-card"/></svg></i>&nbsp; Wide Format</span>
+            </div>
+            <div class="pds-title" style="margin-bottom:1rem">Business Promotional Banner Campaign</div>
+            <div class="dg-grid dg-banners"><figure class="dg-item"><div class="dg-frame"><img decoding="async" loading="lazy" data-src="assets/banner-brand.webp" alt="Branding agency promotional banner: We build brands that stand out" class="dg-img"></div><figcaption>Brand Identity Banner</figcaption></figure><figure class="dg-item"><div class="dg-frame"><img decoding="async" loading="lazy" data-src="assets/banner-grocery.webp" alt="Grocery delivery promotional banner with 30% off first order" class="dg-img"></div><figcaption>Grocery Delivery Banner</figcaption></figure><figure class="dg-item"><div class="dg-frame"><img decoding="async" loading="lazy" data-src="assets/banner-realestate.webp" alt="Real estate promotional banner: Find your dream home in the city" class="dg-img"></div><figcaption>Real Estate Banner</figcaption></figure></div>
+            <p class="pds-desc">Created three wide promotional banners for three different industries: a branding agency, a grocery delivery service and a real estate developer. Each banner pairs a bold headline and a single offer with a clear call-to-action button and contact details, in a wide format that works for website headers and social media or online ads.</p>
+            <div class="pds-metrics">
+              <div class="pds-metric"><span class="pds-metric-val">3 Banners</span><span class="pds-metric-lbl">Agency, Grocery, Property</span></div>
+              <div class="pds-metric"><span class="pds-metric-val">Wide</span><span class="pds-metric-lbl">Banner Format</span></div>
+              <div class="pds-metric"><span class="pds-metric-val">Multi</span><span class="pds-metric-lbl">Platform Optimised</span></div>
+              <div class="pds-metric"><span class="pds-metric-val">100%</span><span class="pds-metric-lbl">Custom Designs</span></div>
+            </div>
+          </div>
+
+          <!-- Highlights -->
+          <div class="pp-full" style="margin-top:1.5rem">
+            <div class="pp-sh"><div class="pp-sh-ic"><i class="fas fa-star ic ic-star" aria-hidden="true"><svg viewBox="0 0 576 512"><use href="#i-star"/></svg></i></div><h3>Project Highlights</h3></div>
+            <div class="pp-2col">
+              <div class="pp-features">
+                <div class="pp-feat"><div class="pp-feat-ic"><i class="fas fa-chart-line ic ic-chart-line" aria-hidden="true"><svg viewBox="0 0 512 512"><use href="#i-chart-line"/></svg></i></div><div class="pp-feat-txt"><h4>Brand Identity Banner</h4><p>Dark navy agency banner with an orange call to action, a service list (Brand Strategy, Logo Design, Visual Identity, Print Design) and contact details.</p></div></div>
+                <div class="pp-feat"><div class="pp-feat-ic"><i class="fas fa-store ic ic-store" aria-hidden="true"><svg viewBox="0 0 576 512"><use href="#i-store"/></svg></i></div><div class="pp-feat-txt"><h4>Grocery Delivery Banner</h4><p>Fresh green banner with a Fresh &amp; Fast Delivery badge, a 30% off first-order offer and an Order Now button.</p></div></div>
+                <div class="pp-feat"><div class="pp-feat-ic"><i class="fab fa-whatsapp ic ic-b-whatsapp" aria-hidden="true"><svg viewBox="0 0 448 512"><use href="#i-b-whatsapp"/></svg></i></div><div class="pp-feat-txt"><h4>Real Estate Banner</h4><p>Clean, premium property banner with RERA Registered, Ready to Move and 0% Brokerage tags and a Schedule a Tour button.</p></div></div>
+              </div>
+              <div class="pp-features">
+                <div class="pp-feat"><div class="pp-feat-ic"><i class="fas fa-lightbulb ic ic-lightbulb" aria-hidden="true"><svg viewBox="0 0 384 512"><use href="#i-lightbulb"/></svg></i></div><div class="pp-feat-txt"><h4>Design Goal</h4><p>Build visually attractive promotional materials that communicate the offer quickly and lead the viewer to one clear next step.</p></div></div>
+                <div class="pp-feat"><div class="pp-feat-ic"><i class="fas fa-id-card ic ic-id-card" aria-hidden="true"><svg viewBox="0 0 576 512"><use href="#i-id-card"/></svg></i></div><div class="pp-feat-txt"><h4>Outcome</h4><p>Wide-format banners that work as website headers and social media ad creatives, ready for online campaigns.</p></div></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- CTA -->
+        <div class="pp-ctas">
+          <p>Need professional promotional banners or brand identity design for your business? Let's create visuals that convert.</p>
           <div class="pp-cta-btns">
             <a href="#contact" onclick="closeDesignShowcase()" class="btn-glow"><i class="fas fa-paper-plane ic ic-paper-plane" aria-hidden="true"><svg viewBox="0 0 512 512"><use href="#i-paper-plane"/></svg></i>Get a Design Quote</a>
             <button onclick="closeDesignShowcase()" class="btn-outline"><i class="fas fa-arrow-left ic ic-arrow-left" aria-hidden="true"><svg viewBox="0 0 448 512"><use href="#i-arrow-left"/></svg></i>Back to Projects</button>
