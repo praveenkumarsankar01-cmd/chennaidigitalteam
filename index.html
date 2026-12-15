@@ -1629,20 +1629,20 @@ footer{background:var(--bg1);border-top:1px solid var(--glass-b);position:relati
 .pf-btn:hover{background:#1450C4}
 .pf-btn:focus-visible,.pf-card:focus-visible{outline:3px solid var(--navy);outline-offset:3px}
 /* auto-scrolling rows (right to left, same idea as the Tools marquee) */
-.pf-row{--cols:4;--gap:24px;container-type:inline-size;overflow:hidden}
+.pf-row{--cols:4;--gap:24px;container-type:inline-size;overflow-x:auto;overflow-y:hidden;scrollbar-width:none;-ms-overflow-style:none;cursor:grab}
+.pf-row::-webkit-scrollbar{display:none}
+.pf-row.is-drag,.pf-row.is-drag *{cursor:grabbing!important;user-select:none}
+.pf-row img{-webkit-user-drag:none;user-select:none}
 .pf-row-website,.pf-row-poster{--cols:3}
-.pf-track{display:flex;width:max-content;animation:pf-left var(--dur,45s) linear infinite}
-.pf-row:hover .pf-track,.pf-row:focus-within .pf-track{animation-play-state:paused}
-@keyframes pf-left{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.pf-track{display:flex;width:max-content}
 .pf-item{flex:none;width:calc((100cqw - (var(--cols) - 1) * var(--gap)) / var(--cols));margin-right:var(--gap)}
 @media(max-width:1000px){.pf-row{--cols:2}}
 @media(max-width:560px){.pf-row{--cols:1}.pf-gt{font-size:24px}.pf-btn{width:100%}}
-@media(prefers-reduced-motion:reduce){.pf-track{animation:none}.pf-row{overflow-x:auto}.pf-dup{display:none}}
 /* website + poster cards */
 .pf-card{display:block;color:inherit;text-decoration:none;cursor:pointer}
 .pf-poster:hover .pf-name{color:var(--blue)}
 .pf-img{display:block;width:100%;object-fit:cover;border-radius:14px;background:#E3EDFF}
-.pf-web .pf-img{aspect-ratio:16/10}
+.pf-web .pf-img{aspect-ratio:16/10;object-position:top;border:1px solid var(--line)}
 .pf-poster .pf-img{aspect-ratio:4/5;object-fit:cover;object-position:center 30%;border-radius:0}
 .pf-name{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:12px;font-size:14px;font-weight:700;color:var(--navy)}
 .pf-name svg{flex:none;width:14px;height:14px;fill:none;stroke:var(--blue);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
@@ -1650,15 +1650,15 @@ footer{background:var(--bg1);border-top:1px solid var(--glass-b);position:relati
 /* shared: rows of equal-height items */
 .pf-item{display:flex}
 .pf-item>*{flex:1;min-width:0}
-/* SEO: ONE large rectangle card, no scrolling (same layout as the old project card) */
-.pf-single{max-width:780px}
-.pf-seo{display:flex;flex-direction:column;background:#fff;border:1px solid var(--line);border-radius:20px;overflow:hidden}
-.pf-seo-img{position:relative}
-.pf-seo .pf-img{border-radius:0;aspect-ratio:8/3}
+/* SEO: ONE full-width card (image left, content right), no scrolling */
+.pf-single{max-width:none}
+.pf-seo{display:grid;grid-template-columns:1.1fr 1fr;background:#fff;border:1px solid var(--line);border-radius:20px;overflow:hidden}
+.pf-seo-img{position:relative;min-height:380px}
+.pf-seo .pf-img{position:absolute;inset:0;height:100%;border-radius:0}
 .pf-tags{position:absolute;top:16px;right:16px;display:flex;flex-wrap:wrap;justify-content:flex-end;gap:8px}
 .pf-tag{background:rgba(11,27,77,.9);color:#fff;font-size:12px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;padding:6px 14px;border-radius:99px}
-.pf-sb{padding:28px 32px 32px}
-.pf-st{margin:0;font-size:clamp(20px,2.4vw,26px);font-weight:800;line-height:1.25;color:var(--navy)}
+.pf-sb{padding:40px 44px;display:flex;flex-direction:column;justify-content:center}
+.pf-st{margin:0;font-size:clamp(22px,2.6vw,30px);font-weight:800;line-height:1.25;color:var(--navy)}
 .pf-sd{margin:14px 0 18px;font-size:16px;line-height:1.7;color:var(--muted)}
 .pf-chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:28px}
 .pf-chip{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:700;color:var(--muted);background:#fff;border:1px solid var(--line);border-radius:99px;padding:6px 14px}
@@ -1668,7 +1668,8 @@ footer{background:var(--bg1);border-top:1px solid var(--glass-b);position:relati
 .pf-sbtn.pri{background:var(--blue);border:1px solid var(--blue);color:#fff}.pf-sbtn.pri:hover{background:#1450C4}
 .pf-sbtn.sec{background:#fff;border:1px solid var(--line);color:var(--navy)}.pf-sbtn.sec:hover{border-color:var(--blue);color:var(--blue)}
 .pf-sbtn:focus-visible{outline:3px solid var(--navy);outline-offset:2px}
-@media(max-width:560px){.pf-sb{padding:20px}.pf-seo .pf-img{aspect-ratio:16/9}}
+@media(max-width:860px){.pf-seo{grid-template-columns:1fr}.pf-seo-img{min-height:0;aspect-ratio:16/9}.pf-sb{padding:28px 24px}}
+@media(max-width:560px){.pf-sb{padding:20px}}
 </style>
 
 <section id="projects" class="pf-section" aria-labelledby="pf-title">
@@ -1690,30 +1691,30 @@ footer{background:var(--bg1);border-top:1px solid var(--glass-b);position:relati
       title:'Website Projects', desc:'Business websites and sales funnels for clinics, stores, coaches and service companies.', cta:'View All Website Projects', open:'openProjectShowcase',
       icon:'<rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/>',
       items:[
-        {name:'Alpha Clinic',img:'assets/card-alpha.webp',href:'https://alpha-clinic-bay.vercel.app/'},
-        {name:'Origin Dentals',img:'assets/card-origin.webp',href:'https://origin-dentals.vercel.app/'},
-        {name:"Vynox Men's Wear",img:'assets/card-vynox.webp',href:'https://vynox-menswear.vercel.app/'},
-        {name:'Keystone Fence & Deck',img:'assets/card-keystone.webp',href:'https://keystone-fence02.vercel.app/'},
-        {name:'Devia Coaching',img:'assets/card-devia.webp',href:'https://deviacoaching.vercel.app/'},
-        {name:'Andria Fitness',img:'assets/card-andria.webp',href:'https://andriafitness.vercel.app/'},
-        {name:'Learn English with Emma',img:'assets/card-emma.webp',href:'https://englishwithemma.vercel.app/'}
+        {name:'Alpha Clinic',img:'assets/site-alpha.webp',href:'https://alpha-clinic-bay.vercel.app/'},
+        {name:'Origin Dentals',img:'assets/site-origin.webp',href:'https://origin-dentals.vercel.app/'},
+        {name:"Vynox Men's Wear",img:'assets/site-vynox.webp',href:'https://vynox-menswear.vercel.app/'},
+        {name:'Keystone Fence & Deck',img:'assets/site-keystone.webp',href:'https://keystone-fence02.vercel.app/'},
+        {name:'Devia Coaching',img:'assets/site-devia.webp',href:'https://deviacoaching.vercel.app/'},
+        {name:'Andria Fitness',img:'assets/site-andria.webp',href:'https://andriafitness.vercel.app/'},
+        {name:'Learn English with Emma',img:'assets/site-emma.webp',href:'https://englishwithemma.vercel.app/'}
       ]
     },
     poster: {
       title:'Poster Projects', desc:'Promotional posters and social media designs for campaigns, offers and events.', cta:'View All Poster Projects', open:'openDesignShowcase',
       icon:'<rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="1.5"/><path d="M21 15l-5-5L5 21"/>',
-      /* product ads + story templates only (banners are inside the popup). tab 0 = Product Ads, 1 = Story Templates */
+      /* Story Templates first (popup tab 0), then Product Ads (tab 1). Banners live only inside the popup. */
       items:[
-        {name:'Skincare Serum Ad',img:'assets/t-ad-skincare.webp',tab:0},
-        {name:'Fashion Story Template',img:'assets/t-story-fashion.webp',tab:1},
-        {name:'Wireless Earbuds Ad',img:'assets/t-ad-earbuds.webp',tab:0},
-        {name:'Fitness Story Template',img:'assets/t-story-fitness.webp',tab:1},
-        {name:'Smartwatch Ad',img:'assets/t-ad-smartwatch.webp',tab:0},
-        {name:'Healthy Food Story Template',img:'assets/t-story-food.webp',tab:1},
-        {name:'Artisanal Coffee Ad',img:'assets/t-ad-coffee.webp',tab:0},
-        {name:'Travel Story Template',img:'assets/t-story-travel.webp',tab:1},
-        {name:'Running Shoes Ad',img:'assets/t-ad-shoes.webp',tab:0},
-        {name:'Home Interior Story Template',img:'assets/t-story-interior.webp',tab:1}
+        {name:'Fashion Story Template',img:'assets/t-story-fashion.webp',tab:0},
+        {name:'Fitness Story Template',img:'assets/t-story-fitness.webp',tab:0},
+        {name:'Healthy Food Story Template',img:'assets/t-story-food.webp',tab:0},
+        {name:'Travel Story Template',img:'assets/t-story-travel.webp',tab:0},
+        {name:'Home Interior Story Template',img:'assets/t-story-interior.webp',tab:0},
+        {name:'Skincare Serum Ad',img:'assets/t-ad-skincare.webp',tab:1},
+        {name:'Wireless Earbuds Ad',img:'assets/t-ad-earbuds.webp',tab:1},
+        {name:'Smartwatch Ad',img:'assets/t-ad-smartwatch.webp',tab:1},
+        {name:'Artisanal Coffee Ad',img:'assets/t-ad-coffee.webp',tab:1},
+        {name:'Running Shoes Ad',img:'assets/t-ad-shoes.webp',tab:1}
       ]
     },
     seo: {
@@ -1743,7 +1744,7 @@ footer{background:var(--bg1);border-top:1px solid var(--glass-b);position:relati
         '<span class="pf-name">'+esc(i.name)+EXT+'</span></a>';
     },
     poster:function(i,dup){
-      return '<a class="pf-card pf-poster" href="#services" data-open="openDesignShowcase" data-tab="'+i.tab+'"'+(dup?' tabindex="-1"':'')+'>'+
+      return '<a class="pf-card pf-poster" href="./#services" data-open="openDesignShowcase" data-tab="'+i.tab+'"'+(dup?' tabindex="-1"':'')+'>'+
         '<img class="pf-img" src="'+esc(i.img)+'" alt="'+esc(i.name)+' poster design" loading="lazy" decoding="async">'+
         '<span class="pf-name">'+esc(i.name)+'</span></a>';
     },
@@ -1755,8 +1756,8 @@ footer{background:var(--bg1);border-top:1px solid var(--glass-b);position:relati
         '<div class="pf-tags">'+f.overlay.map(function(t){return '<span class="pf-tag">'+esc(t)+'</span>';}).join('')+'</div></div>'+
         '<div class="pf-sb"><h4 class="pf-st">'+esc(f.name)+'</h4><p class="pf-sd">'+esc(f.desc)+'</p>'+
         '<div class="pf-chips">'+f.tags.map(function(t){return '<span class="pf-chip">'+(ic[t]||'')+esc(t)+'</span>';}).join('')+'</div>'+
-        '<div class="pf-acts"><a class="pf-sbtn pri" href="#services" data-open="openSeoShowcase">'+ARROW+'View Project</a>'+
-        '<a class="pf-sbtn sec" href="#services" data-open="openSeoShowcase">'+FILE+'Case Study</a></div></div></article>';
+        '<div class="pf-acts"><a class="pf-sbtn pri" href="./#services" data-open="openSeoShowcase">'+ARROW+'View Project</a>'+
+        '<a class="pf-sbtn sec" href="./#services" data-open="openSeoShowcase">'+FILE+'Case Study</a></div></div></article>';
     }
   };
 
@@ -1765,19 +1766,57 @@ footer{background:var(--bg1);border-top:1px solid var(--glass-b);position:relati
     if(g.single){
       body='<div class="pf-single">'+CARD[key](g.single)+'</div>';          /* one static card, no animation */
     }else{
-      var reps=Math.max(1,Math.ceil(4/g.items.length)),list=[];
-      for(var r=0;r<reps;r++)list=list.concat(g.items);
-      var set=function(dup){return list.map(function(i){return '<div class="pf-item'+(dup?' pf-dup':'')+'"'+(dup?' aria-hidden="true"':'')+'>'+CARD[key](i,dup,g)+'</div>';}).join('');};
-      body='<div class="pf-row pf-row-'+key+'"><div class="pf-track" style="--dur:'+(list.length*10)+'s">'+set(false)+set(true)+'</div></div>';
+      var set=function(dup){return g.items.map(function(i){return '<div class="pf-item'+(dup?' pf-dup':'')+'"'+(dup?' aria-hidden="true"':'')+'>'+CARD[key](i,dup,g)+'</div>';}).join('');};
+      body='<div class="pf-row pf-row-'+key+'"><div class="pf-track">'+set(false)+set(true)+set(true)+'</div></div>';
     }
     return '<div class="pf-group">'+
       '<div class="pf-gh"><div class="pf-gl"><span class="pf-tile"><svg viewBox="0 0 24 24" aria-hidden="true">'+g.icon+'</svg></span>'+
       '<div><h3 class="pf-gt">'+esc(g.title)+'</h3><p class="pf-gd">'+esc(g.desc)+'</p></div></div>'+
-      '<a class="pf-btn" href="#services" data-open="'+g.open+'">'+esc(g.cta)+' &rarr;</a></div>'+body+'</div>';
+      '<a class="pf-btn" href="./#services" data-open="'+g.open+'">'+esc(g.cta)+' &rarr;</a></div>'+body+'</div>';
   }
 
   var root=document.getElementById('pf-groups');
   root.innerHTML=['website','poster','seo'].map(group).join('');
+
+  /* Auto-scrolling row: moves right to left on its own; pauses while the mouse is over it;
+     drag with the mouse, swipe on touch screens or use a trackpad to move it by hand; resumes after. */
+  function marquee(row){
+    var track=row.firstElementChild,SPEED=40,setW=0,pos=0,lastSet=0,last=null,hover=false,focus=false,down=false,drag=false,moved=false,hold=0,seen=true,sx=0,sl=0;
+    var reduce=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    function now(){return Date.now();}
+    function measure(){var w=track.scrollWidth/3;if(!w)return;var f=setW?(row.scrollLeft%setW)/setW:0;setW=w;pos=row.scrollLeft=lastSet=w+f*w;}
+    function wrap(){var x=row.scrollLeft,d=0;if(x>=2*setW)d=-setW;else if(x<=0)d=setW;if(d){row.scrollLeft=x+d;lastSet=row.scrollLeft;}return d;}
+    function tick(t){
+      if(last===null)last=t;var dt=Math.min((t-last)/1000,.1);last=t;
+      if(setW&&seen&&!reduce&&!hover&&!focus&&!drag&&now()>hold){pos+=SPEED*dt;if(pos>=2*setW)pos-=setW;row.scrollLeft=pos;lastSet=row.scrollLeft;}
+      requestAnimationFrame(tick);
+    }
+    row.addEventListener('scroll',function(){            /* moved by the visitor (wheel, trackpad, touch, drag) */
+      if(!setW||Math.abs(row.scrollLeft-lastSet)<1.5)return;
+      wrap();pos=lastSet=row.scrollLeft;hold=now()+(drag?0:1500);
+    },{passive:true});
+    row.addEventListener('mouseenter',function(){hover=true;});
+    row.addEventListener('mouseleave',function(){hover=false;hold=now()+400;});
+    row.addEventListener('focusin',function(e){focus=!!(e.target.matches&&e.target.matches(':focus-visible'));});   /* keyboard focus only, so a mouse click never leaves the row stuck */
+    row.addEventListener('focusout',function(){focus=false;});
+    row.addEventListener('dragstart',function(e){e.preventDefault();});
+    row.addEventListener('pointerdown',function(e){
+      if(e.pointerType!=='mouse'||e.button!==0)return;
+      down=true;moved=false;sx=e.clientX;sl=row.scrollLeft;
+    });
+    row.addEventListener('pointermove',function(e){
+      if(!down)return;var dx=e.clientX-sx;
+      if(!drag&&Math.abs(dx)>5){drag=true;row.classList.add('is-drag');try{row.setPointerCapture(e.pointerId);}catch(_){}}
+      if(drag){row.scrollLeft=sl-dx;var d=wrap();if(d)sl+=d;pos=lastSet=row.scrollLeft;}
+    });
+    function up(){if(!down)return;down=false;if(drag){drag=false;moved=true;row.classList.remove('is-drag');hold=now()+800;}}
+    row.addEventListener('pointerup',up);row.addEventListener('pointercancel',up);
+    row.addEventListener('click',function(e){if(moved){e.preventDefault();e.stopPropagation();moved=false;}},true);
+    if('IntersectionObserver' in window)new IntersectionObserver(function(en){seen=en[0].isIntersecting;}).observe(row);
+    if('ResizeObserver' in window)new ResizeObserver(measure).observe(row);
+    measure();requestAnimationFrame(tick);
+  }
+  root.querySelectorAll('.pf-row').forEach(marquee);
   root.addEventListener('click',function(e){
     var a=e.target.closest('[data-open]'); if(!a)return;
     var fn=window[a.getAttribute('data-open')];
@@ -2601,8 +2640,8 @@ footer{background:var(--bg1);border-top:1px solid var(--glass-b);position:relati
   <div class="ps-topbar">
     <div class="ps-brand">Praveen<span style="background:var(--grad);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text">.</span> <span style="color:var(--t3);font-weight:500;font-size:.85rem;margin-left:.4rem">— Social Media &amp; Poster Design Showcase</span></div>
     <div class="ps-tabs" id="desTabs">
-      <button class="ps-tab act" onclick="switchDesignTab(0,this)"><i class="fas fa-box-open ic ic-box-open" style="margin-right:.4rem" aria-hidden="true"><svg viewBox="0 0 640 512"><use href="#i-box-open"/></svg></i><span class="ps-tl">Product Ads</span><span class="ps-ts">Product Ads</span></button>
-      <button class="ps-tab" onclick="switchDesignTab(1,this)"><i class="fab fa-instagram ic ic-b-instagram" style="margin-right:.4rem" aria-hidden="true"><svg viewBox="0 0 448 512"><use href="#i-b-instagram"/></svg></i><span class="ps-tl">Story Templates</span><span class="ps-ts">Stories</span></button>
+      <button class="ps-tab act" onclick="switchDesignTab(0,this)"><i class="fab fa-instagram ic ic-b-instagram" style="margin-right:.4rem" aria-hidden="true"><svg viewBox="0 0 448 512"><use href="#i-b-instagram"/></svg></i><span class="ps-tl">Story Templates</span><span class="ps-ts">Stories</span></button>
+      <button class="ps-tab" onclick="switchDesignTab(1,this)"><i class="fas fa-box-open ic ic-box-open" style="margin-right:.4rem" aria-hidden="true"><svg viewBox="0 0 640 512"><use href="#i-box-open"/></svg></i><span class="ps-tl">Product Ads</span><span class="ps-ts">Product Ads</span></button>
       <button class="ps-tab" onclick="switchDesignTab(2,this)"><i class="fas fa-ad ic ic-rectangle-ad" style="margin-right:.4rem" aria-hidden="true"><svg viewBox="0 0 576 512"><use href="#i-rectangle-ad"/></svg></i><span class="ps-tl">Promo Banners</span><span class="ps-ts">Banners</span></button>
     </div>
     <button class="ps-close" onclick="closeDesignShowcase()" title="Close"><i class="fas fa-times ic ic-xmark" aria-hidden="true"><svg viewBox="0 0 384 512"><use href="#i-xmark"/></svg></i></button>
@@ -2610,79 +2649,8 @@ footer{background:var(--bg1);border-top:1px solid var(--glass-b);position:relati
 
   <div class="ps-body" id="desBody">
 
-    <!-- PANEL 0 — Product Advertisement Creative Series -->
+    <!-- PANEL 0 — Instagram Story Marketing Templates -->
     <div class="pp-panel act" id="des-panel0">
-
-      <div class="pp-hero paid-ads-hero" style="background:linear-gradient(135deg,#0a1628 0%,#1a2a4a 50%,#0d2233 100%)">
-        <div class="pp-hero-overlay"></div>
-        <div class="pp-hero-content">
-          <div class="pp-eyebrow"><i class="fas fa-box-open ic ic-box-open" aria-hidden="true"><svg viewBox="0 0 640 512"><use href="#i-box-open"/></svg></i> Creative Design · Product Advertisements</div>
-          <h2 class="pp-title">Product Advertisement <span>Creative Series</span></h2>
-          <p class="pp-subtitle">Developed a series of premium product advertisement creatives for skincare, audio, wearable, coffee and footwear brands, built to make each product stand out and turn scrolling into clicks on Instagram and Meta ads.</p>
-          <div class="pp-tags">
-            <span class="pp-tag"><i class="fas fa-leaf ic ic-leaf" style="margin-right:.3rem" aria-hidden="true"><svg viewBox="0 0 512 512"><use href="#i-leaf"/></svg></i>Skincare</span>
-            <span class="pp-tag"><i class="fas fa-headphones ic ic-headphones" style="margin-right:.3rem" aria-hidden="true"><svg viewBox="0 0 512 512"><use href="#i-headphones"/></svg></i>Electronics</span>
-            <span class="pp-tag"><i class="fab fa-instagram ic ic-b-instagram" style="margin-right:.3rem" aria-hidden="true"><svg viewBox="0 0 448 512"><use href="#i-b-instagram"/></svg></i>Lifestyle</span>
-            <span class="pp-tag"><i class="fas fa-shopping-bag ic ic-bag-shopping" style="margin-right:.3rem" aria-hidden="true"><svg viewBox="0 0 448 512"><use href="#i-bag-shopping"/></svg></i>Meta Ads Ready</span>
-          </div>
-        </div>
-      </div>
-
-      <div class="pp-wrap">
-        <div class="pp-stats">
-          <div class="pp-stat"><div class="pp-stat-val">5</div><div class="pp-stat-lbl">Product Ads</div></div>
-          <div class="pp-stat"><div class="pp-stat-val">4:5</div><div class="pp-stat-lbl">Feed-Ready Format</div></div>
-          <div class="pp-stat"><div class="pp-stat-val">Premium</div><div class="pp-stat-lbl">Ad Quality</div></div>
-          <div class="pp-stat"><div class="pp-stat-val">Meta</div><div class="pp-stat-lbl">Ads Optimised</div></div>
-        </div>
-
-        <div class="pp-full">
-          <div class="pp-badge"><i class="fas fa-images ic ic-images" aria-hidden="true"><svg viewBox="0 0 576 512"><use href="#i-images"/></svg></i> Product Advertisement Creatives — 5 Product Categories</div>
-
-          <div class="pds-block">
-            <div class="pds-label-row">
-              <span class="pds-platform-badge pds-meta"><i class="fas fa-leaf ic ic-leaf" aria-hidden="true"><svg viewBox="0 0 512 512"><use href="#i-leaf"/></svg></i>&nbsp; Skincare · Electronics · Lifestyle</span>
-              <span class="pds-platform-badge pds-google"><i class="fab fa-instagram ic ic-b-instagram" aria-hidden="true"><svg viewBox="0 0 448 512"><use href="#i-b-instagram"/></svg></i>&nbsp; Meta Ads Ready</span>
-            </div>
-            <div class="pds-title" style="margin-bottom:1rem">Product Advertisement Creative Series</div>
-            <div class="dg-grid dg-ads"><figure class="dg-item"><div class="dg-frame"><img decoding="async" loading="lazy" data-src="assets/ad-skincare.webp" alt="Skincare serum product advertisement with natural botanical styling" class="dg-img"></div><figcaption>Skincare Serum Ad</figcaption></figure><figure class="dg-item"><div class="dg-frame"><img decoding="async" loading="lazy" data-src="assets/ad-earbuds.webp" alt="Wireless earbuds product advertisement on a dark tech background" class="dg-img"></div><figcaption>Wireless Earbuds Ad</figcaption></figure><figure class="dg-item"><div class="dg-frame"><img decoding="async" loading="lazy" data-src="assets/ad-smartwatch.webp" alt="Fitness smartwatch product advertisement" class="dg-img"></div><figcaption>Smartwatch Ad</figcaption></figure><figure class="dg-item"><div class="dg-frame"><img decoding="async" loading="lazy" data-src="assets/ad-coffee.webp" alt="Artisanal coffee product advertisement with warm editorial styling" class="dg-img"></div><figcaption>Artisanal Coffee Ad</figcaption></figure><figure class="dg-item"><div class="dg-frame"><img decoding="async" loading="lazy" data-src="assets/ad-shoes.webp" alt="Running shoes product advertisement on a running track" class="dg-img"></div><figcaption>Running Shoes Ad</figcaption></figure></div>
-            <p class="pds-desc">Developed five product advertisement creatives for five different product categories. Each ad is built around one hero product, a short headline, a few key feature callouts and one clear call to action, so the message lands in seconds on Instagram and Meta ad placements. The skincare ad uses soft natural tones, the earbuds and smartwatch ads use a bold dark tech look, the coffee ad uses warm editorial styling and the running-shoe ad uses high-energy colour.</p>
-            <div class="pds-metrics">
-              <div class="pds-metric"><span class="pds-metric-val">5 Ads</span><span class="pds-metric-lbl">Product Creatives</span></div>
-              <div class="pds-metric"><span class="pds-metric-val">5 Niches</span><span class="pds-metric-lbl">Skin, Audio, Watch, Coffee, Shoes</span></div>
-              <div class="pds-metric"><span class="pds-metric-val">High</span><span class="pds-metric-lbl">Conversion Design</span></div>
-              <div class="pds-metric"><span class="pds-metric-val">Mobile</span><span class="pds-metric-lbl">First Optimised</span></div>
-            </div>
-          </div>
-
-          <div class="pp-full" style="margin-top:1.5rem">
-            <div class="pp-sh"><div class="pp-sh-ic"><i class="fas fa-star ic ic-star" aria-hidden="true"><svg viewBox="0 0 576 512"><use href="#i-star"/></svg></i></div><h3>Project Highlights</h3></div>
-            <div class="pp-2col">
-              <div class="pp-features">
-                <div class="pp-feat"><div class="pp-feat-ic"><i class="fas fa-leaf ic ic-leaf" aria-hidden="true"><svg viewBox="0 0 512 512"><use href="#i-leaf"/></svg></i></div><div class="pp-feat-txt"><h4>Skincare &amp; Beauty Advertisement</h4><p>Soft, natural-toned ad with clean typography, trust badges (100% vegan, paraben free, dermatologically tested) and a clear Shop Now button.</p></div></div>
-                <div class="pp-feat"><div class="pp-feat-ic"><i class="fas fa-headphones ic ic-headphones" aria-hidden="true"><svg viewBox="0 0 512 512"><use href="#i-headphones"/></svg></i></div><div class="pp-feat-txt"><h4>Tech &amp; Wearable Advertisements</h4><p>Dark, high-contrast ads for wireless earbuds and a fitness smartwatch, with feature callouts such as Bluetooth 5.3, 30-hour playtime, GPS tracking and 14-day battery.</p></div></div>
-                <div class="pp-feat"><div class="pp-feat-ic"><i class="fas fa-chart-bar ic ic-chart-bar" aria-hidden="true"><svg viewBox="0 0 512 512"><use href="#i-chart-bar"/></svg></i></div><div class="pp-feat-txt"><h4>Coffee &amp; Footwear Advertisements</h4><p>A warm, premium single-origin coffee ad and a high-energy running-shoe ad, each built around one hero product and one clear offer.</p></div></div>
-              </div>
-              <div class="pp-features">
-                <div class="pp-feat"><div class="pp-feat-ic"><i class="fas fa-trophy ic ic-trophy" aria-hidden="true"><svg viewBox="0 0 576 512"><use href="#i-trophy"/></svg></i></div><div class="pp-feat-txt"><h4>Design Goal</h4><p>Create attention-grabbing product visuals that improve engagement and strengthen product presentation for paid advertising on social media and e-commerce platforms.</p></div></div>
-                <div class="pp-feat"><div class="pp-feat-ic"><i class="fas fa-leaf ic ic-leaf" aria-hidden="true"><svg viewBox="0 0 512 512"><use href="#i-leaf"/></svg></i></div><div class="pp-feat-txt"><h4>Outcome</h4><p>High-conversion style creatives in a 4:5 feed format, ready to use directly in Meta Ads and Instagram campaigns.</p></div></div>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <div class="pp-ctas">
-          <p>Want product advertisement creatives that stop the scroll and drive real sales? Let's build your next campaign.</p>
-          <div class="pp-cta-btns">
-            <a href="#contact" onclick="closeDesignShowcase()" class="btn-glow"><i class="fas fa-paper-plane ic ic-paper-plane" aria-hidden="true"><svg viewBox="0 0 512 512"><use href="#i-paper-plane"/></svg></i>Get a Design Quote</a>
-            <button onclick="closeDesignShowcase()" class="btn-outline"><i class="fas fa-arrow-left ic ic-arrow-left" aria-hidden="true"><svg viewBox="0 0 448 512"><use href="#i-arrow-left"/></svg></i>Back to Projects</button>
-          </div>
-        </div>
-      </div>
-    </div><!-- /des-panel0 -->
-
-    <!-- PANEL 1 — Instagram Story Marketing Templates -->
-    <div class="pp-panel" id="des-panel1">
 
       <div class="pp-hero paid-ads-hero" style="background:linear-gradient(135deg,#0b1220 0%,#16233f 50%,#09090b 100%)">
         <div class="pp-hero-overlay"></div>
@@ -2746,6 +2714,77 @@ footer{background:var(--bg1);border-top:1px solid var(--glass-b);position:relati
 
         <div class="pp-ctas">
           <p>Need a library of Instagram story templates that keep your social media consistent and conversion-focused? Let's design your template pack.</p>
+          <div class="pp-cta-btns">
+            <a href="#contact" onclick="closeDesignShowcase()" class="btn-glow"><i class="fas fa-paper-plane ic ic-paper-plane" aria-hidden="true"><svg viewBox="0 0 512 512"><use href="#i-paper-plane"/></svg></i>Get a Design Quote</a>
+            <button onclick="closeDesignShowcase()" class="btn-outline"><i class="fas fa-arrow-left ic ic-arrow-left" aria-hidden="true"><svg viewBox="0 0 448 512"><use href="#i-arrow-left"/></svg></i>Back to Projects</button>
+          </div>
+        </div>
+      </div>
+    </div><!-- /des-panel0 -->
+
+    <!-- PANEL 1 — Product Advertisement Creative Series -->
+    <div class="pp-panel" id="des-panel1">
+
+      <div class="pp-hero paid-ads-hero" style="background:linear-gradient(135deg,#0a1628 0%,#1a2a4a 50%,#0d2233 100%)">
+        <div class="pp-hero-overlay"></div>
+        <div class="pp-hero-content">
+          <div class="pp-eyebrow"><i class="fas fa-box-open ic ic-box-open" aria-hidden="true"><svg viewBox="0 0 640 512"><use href="#i-box-open"/></svg></i> Creative Design · Product Advertisements</div>
+          <h2 class="pp-title">Product Advertisement <span>Creative Series</span></h2>
+          <p class="pp-subtitle">Developed a series of premium product advertisement creatives for skincare, audio, wearable, coffee and footwear brands, built to make each product stand out and turn scrolling into clicks on Instagram and Meta ads.</p>
+          <div class="pp-tags">
+            <span class="pp-tag"><i class="fas fa-leaf ic ic-leaf" style="margin-right:.3rem" aria-hidden="true"><svg viewBox="0 0 512 512"><use href="#i-leaf"/></svg></i>Skincare</span>
+            <span class="pp-tag"><i class="fas fa-headphones ic ic-headphones" style="margin-right:.3rem" aria-hidden="true"><svg viewBox="0 0 512 512"><use href="#i-headphones"/></svg></i>Electronics</span>
+            <span class="pp-tag"><i class="fab fa-instagram ic ic-b-instagram" style="margin-right:.3rem" aria-hidden="true"><svg viewBox="0 0 448 512"><use href="#i-b-instagram"/></svg></i>Lifestyle</span>
+            <span class="pp-tag"><i class="fas fa-shopping-bag ic ic-bag-shopping" style="margin-right:.3rem" aria-hidden="true"><svg viewBox="0 0 448 512"><use href="#i-bag-shopping"/></svg></i>Meta Ads Ready</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="pp-wrap">
+        <div class="pp-stats">
+          <div class="pp-stat"><div class="pp-stat-val">5</div><div class="pp-stat-lbl">Product Ads</div></div>
+          <div class="pp-stat"><div class="pp-stat-val">4:5</div><div class="pp-stat-lbl">Feed-Ready Format</div></div>
+          <div class="pp-stat"><div class="pp-stat-val">Premium</div><div class="pp-stat-lbl">Ad Quality</div></div>
+          <div class="pp-stat"><div class="pp-stat-val">Meta</div><div class="pp-stat-lbl">Ads Optimised</div></div>
+        </div>
+
+        <div class="pp-full">
+          <div class="pp-badge"><i class="fas fa-images ic ic-images" aria-hidden="true"><svg viewBox="0 0 576 512"><use href="#i-images"/></svg></i> Product Advertisement Creatives — 5 Product Categories</div>
+
+          <div class="pds-block">
+            <div class="pds-label-row">
+              <span class="pds-platform-badge pds-meta"><i class="fas fa-leaf ic ic-leaf" aria-hidden="true"><svg viewBox="0 0 512 512"><use href="#i-leaf"/></svg></i>&nbsp; Skincare · Electronics · Lifestyle</span>
+              <span class="pds-platform-badge pds-google"><i class="fab fa-instagram ic ic-b-instagram" aria-hidden="true"><svg viewBox="0 0 448 512"><use href="#i-b-instagram"/></svg></i>&nbsp; Meta Ads Ready</span>
+            </div>
+            <div class="pds-title" style="margin-bottom:1rem">Product Advertisement Creative Series</div>
+            <div class="dg-grid dg-ads"><figure class="dg-item"><div class="dg-frame"><img decoding="async" loading="lazy" data-src="assets/ad-skincare.webp" alt="Skincare serum product advertisement with natural botanical styling" class="dg-img"></div><figcaption>Skincare Serum Ad</figcaption></figure><figure class="dg-item"><div class="dg-frame"><img decoding="async" loading="lazy" data-src="assets/ad-earbuds.webp" alt="Wireless earbuds product advertisement on a dark tech background" class="dg-img"></div><figcaption>Wireless Earbuds Ad</figcaption></figure><figure class="dg-item"><div class="dg-frame"><img decoding="async" loading="lazy" data-src="assets/ad-smartwatch.webp" alt="Fitness smartwatch product advertisement" class="dg-img"></div><figcaption>Smartwatch Ad</figcaption></figure><figure class="dg-item"><div class="dg-frame"><img decoding="async" loading="lazy" data-src="assets/ad-coffee.webp" alt="Artisanal coffee product advertisement with warm editorial styling" class="dg-img"></div><figcaption>Artisanal Coffee Ad</figcaption></figure><figure class="dg-item"><div class="dg-frame"><img decoding="async" loading="lazy" data-src="assets/ad-shoes.webp" alt="Running shoes product advertisement on a running track" class="dg-img"></div><figcaption>Running Shoes Ad</figcaption></figure></div>
+            <p class="pds-desc">Developed five product advertisement creatives for five different product categories. Each ad is built around one hero product, a short headline, a few key feature callouts and one clear call to action, so the message lands in seconds on Instagram and Meta ad placements. The skincare ad uses soft natural tones, the earbuds and smartwatch ads use a bold dark tech look, the coffee ad uses warm editorial styling and the running-shoe ad uses high-energy colour.</p>
+            <div class="pds-metrics">
+              <div class="pds-metric"><span class="pds-metric-val">5 Ads</span><span class="pds-metric-lbl">Product Creatives</span></div>
+              <div class="pds-metric"><span class="pds-metric-val">5 Niches</span><span class="pds-metric-lbl">Skin, Audio, Watch, Coffee, Shoes</span></div>
+              <div class="pds-metric"><span class="pds-metric-val">High</span><span class="pds-metric-lbl">Conversion Design</span></div>
+              <div class="pds-metric"><span class="pds-metric-val">Mobile</span><span class="pds-metric-lbl">First Optimised</span></div>
+            </div>
+          </div>
+
+          <div class="pp-full" style="margin-top:1.5rem">
+            <div class="pp-sh"><div class="pp-sh-ic"><i class="fas fa-star ic ic-star" aria-hidden="true"><svg viewBox="0 0 576 512"><use href="#i-star"/></svg></i></div><h3>Project Highlights</h3></div>
+            <div class="pp-2col">
+              <div class="pp-features">
+                <div class="pp-feat"><div class="pp-feat-ic"><i class="fas fa-leaf ic ic-leaf" aria-hidden="true"><svg viewBox="0 0 512 512"><use href="#i-leaf"/></svg></i></div><div class="pp-feat-txt"><h4>Skincare &amp; Beauty Advertisement</h4><p>Soft, natural-toned ad with clean typography, trust badges (100% vegan, paraben free, dermatologically tested) and a clear Shop Now button.</p></div></div>
+                <div class="pp-feat"><div class="pp-feat-ic"><i class="fas fa-headphones ic ic-headphones" aria-hidden="true"><svg viewBox="0 0 512 512"><use href="#i-headphones"/></svg></i></div><div class="pp-feat-txt"><h4>Tech &amp; Wearable Advertisements</h4><p>Dark, high-contrast ads for wireless earbuds and a fitness smartwatch, with feature callouts such as Bluetooth 5.3, 30-hour playtime, GPS tracking and 14-day battery.</p></div></div>
+                <div class="pp-feat"><div class="pp-feat-ic"><i class="fas fa-chart-bar ic ic-chart-bar" aria-hidden="true"><svg viewBox="0 0 512 512"><use href="#i-chart-bar"/></svg></i></div><div class="pp-feat-txt"><h4>Coffee &amp; Footwear Advertisements</h4><p>A warm, premium single-origin coffee ad and a high-energy running-shoe ad, each built around one hero product and one clear offer.</p></div></div>
+              </div>
+              <div class="pp-features">
+                <div class="pp-feat"><div class="pp-feat-ic"><i class="fas fa-trophy ic ic-trophy" aria-hidden="true"><svg viewBox="0 0 576 512"><use href="#i-trophy"/></svg></i></div><div class="pp-feat-txt"><h4>Design Goal</h4><p>Create attention-grabbing product visuals that improve engagement and strengthen product presentation for paid advertising on social media and e-commerce platforms.</p></div></div>
+                <div class="pp-feat"><div class="pp-feat-ic"><i class="fas fa-leaf ic ic-leaf" aria-hidden="true"><svg viewBox="0 0 512 512"><use href="#i-leaf"/></svg></i></div><div class="pp-feat-txt"><h4>Outcome</h4><p>High-conversion style creatives in a 4:5 feed format, ready to use directly in Meta Ads and Instagram campaigns.</p></div></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="pp-ctas">
+          <p>Want product advertisement creatives that stop the scroll and drive real sales? Let's build your next campaign.</p>
           <div class="pp-cta-btns">
             <a href="#contact" onclick="closeDesignShowcase()" class="btn-glow"><i class="fas fa-paper-plane ic ic-paper-plane" aria-hidden="true"><svg viewBox="0 0 512 512"><use href="#i-paper-plane"/></svg></i>Get a Design Quote</a>
             <button onclick="closeDesignShowcase()" class="btn-outline"><i class="fas fa-arrow-left ic ic-arrow-left" aria-hidden="true"><svg viewBox="0 0 448 512"><use href="#i-arrow-left"/></svg></i>Back to Projects</button>
