@@ -583,6 +583,10 @@ body{font-family:'Outfit',sans-serif;background:var(--bg0);color:var(--t2);overf
 .f-grp textarea{resize:vertical;min-height:125px}
 .btn-sub{width:100%;padding:.95rem;background:var(--grad);color:#fff;border:none;border-radius:var(--r-sm);font-size:.92rem;font-weight:700;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:.55rem;transition:transform .25s,box-shadow .25s;box-shadow:0 4px 18px var(--primary-glow);font-family:inherit;position:relative;overflow:hidden}
 .btn-sub:hover{transform:translateY(-3px);box-shadow:0 8px 36px var(--primary-glow)}
+.btn-wa{width:calc(100% - 4.5rem);margin:1.25rem 2.25rem 0;padding:.95rem;background:linear-gradient(135deg,#25d366,#128c7e);color:#fff;border:none;border-radius:var(--r-sm);font-size:.92rem;font-weight:700;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:.55rem;text-decoration:none;transition:transform .25s,box-shadow .25s;box-shadow:0 4px 18px rgba(37,211,102,.35);font-family:inherit;box-sizing:border-box}
+.btn-wa:hover{transform:translateY(-3px);box-shadow:0 8px 30px rgba(37,211,102,.5)}
+.btn-wa .ic{font-size:1.35rem}
+@media(max-width:600px){.btn-wa{width:calc(100% - 3rem);margin:1.1rem 1.5rem 0}}
 .btn-rip{position:absolute;inset:0;background:rgba(255,255,255,.08);opacity:0;transition:opacity .3s}
 .btn-sub:hover .btn-rip{opacity:1}
 .f-ok{margin-top:.9rem;padding:.9rem 1.15rem;background:rgba(16,185,129,.1);border:1px solid rgba(16,185,129,.3);border-radius:var(--r-sm);color:var(--success);font-size:.88rem;font-weight:500;display:flex;align-items:center;gap:.55rem}
@@ -2192,6 +2196,7 @@ footer{background:var(--bg1);border-top:1px solid var(--glass-b);position:relati
         <div class="cf-card glass-card">
           <h3 style="margin-bottom:1.75rem;">Let's Discuss Your Project</h3>
           <form id="cForm">
+            <input type="checkbox" name="botcheck" id="fbot" tabindex="-1" autocomplete="off" style="display:none">
             <div class="f-row">
               <div class="f-grp"><label class="f-lbl">Your Name</label><input type="text" id="fname" placeholder="John Doe" required></div>
               <div class="f-grp"><label class="f-lbl">Email Address</label><input type="email" id="femail" placeholder="john@example.com" required></div>
@@ -2204,6 +2209,7 @@ footer{background:var(--bg1);border-top:1px solid var(--glass-b);position:relati
             <div id="fOk" class="f-ok hide"><i class="fas fa-check-circle ic ic-circle-check" aria-hidden="true"><svg viewBox="0 0 512 512"><use href="#i-circle-check"/></svg></i>Got it! I'll reply within 24 hours.</div>
           </form>
         </div>
+        <a id="waBtn" class="btn-wa" href="https://wa.me/919092543740" target="_blank" rel="noopener" aria-label="Chat on WhatsApp"><i class="fab fa-whatsapp ic ic-b-whatsapp" aria-hidden="true"><svg viewBox="0 0 448 512"><use href="#i-b-whatsapp"/></svg></i></a>
       </div>
 
       <div class="rv" data-d="150">
@@ -2948,7 +2954,7 @@ if(canvas){
 
 /* CONTACT FORM */
 const cForm=document.getElementById('cForm'),fOk=document.getElementById('fOk'),bTx=document.getElementById('bTx');
-const WEB3FORMS_KEY='d2d9bc05-2268-4f1b-a1ca-0b8e97a3ba57';
+const WEB3FORMS_KEY='4de5b310-3efa-4ab6-945d-06a5f555ed88';
 const WHATSAPP_NUMBER='919092543740';
 if(cForm){cForm.addEventListener('submit',async e=>{
   e.preventDefault();
@@ -2962,9 +2968,11 @@ if(cForm){cForm.addEventListener('submit',async e=>{
   }
   bTx.textContent='Sending...';btn.disabled=true;
   let emailOk=false;
+  const ctrl=new AbortController();const to=setTimeout(()=>ctrl.abort(),10000);
   try{
     const res=await fetch('https://api.web3forms.com/submit',{
       method:'POST',
+      signal:ctrl.signal,
       headers:{'Content-Type':'application/json',Accept:'application/json'},
       body:JSON.stringify({
         access_key:WEB3FORMS_KEY,
@@ -2972,30 +2980,41 @@ if(cForm){cForm.addEventListener('submit',async e=>{
         email:email,
         service:service||'Not specified',
         message:msg,
-        subject:`New portfolio inquiry from ${name}`,
-        from_name:'Portfolio Contact Form',
-        replyto:email
+        subject:`New ${service||'website'} enquiry from ${name}`,
+        from_name:'Chennai Digital Team Website',
+        replyto:email,
+        botcheck:document.getElementById('fbot').checked
       })
     });
     const data=await res.json();
     emailOk=!!data.success;
   }catch(err){emailOk=false;}
-  gtag('event','generate_lead',{form_name:'contact',delivered_by:emailOk?'email_and_whatsapp':'whatsapp'});
+  clearTimeout(to);
+  gtag('event','generate_lead',{form_name:'contact',delivered_by:emailOk?'email':'failed'});
 
-  // Open WhatsApp with a pre-filled message in a new tab
-  const waText=encodeURIComponent(`New inquiry from portfolio site:\n\nName: ${name}\nEmail: ${email}\nService: ${service||'Not specified'}\nMessage: ${msg}`);
-  window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${waText}`,'_blank');
-
+  const ico='<i class="fas fa-check-circle ic ic-circle-check" aria-hidden="true"><svg viewBox="0 0 512 512"><use href="#i-circle-check"/></svg></i>';
   if(emailOk){
     bTx.textContent='✓ Sent!';btn.style.background='linear-gradient(135deg,#10b981,#059669)';
-    fOk.innerHTML='<i class="fas fa-check-circle ic ic-circle-check" aria-hidden="true"><svg viewBox="0 0 512 512"><use href="#i-circle-check"/></svg></i>Got it! Email sent and WhatsApp opened — I\'ll reply within 24 hours.';
+    fOk.innerHTML=ico+'Got it! Your message is with me — I\'ll reply within 24 hours.';
+    cForm.reset();
   }else{
-    bTx.textContent='Sent via WhatsApp';btn.style.background='linear-gradient(135deg,#10b981,#059669)';
-    fOk.innerHTML='<i class="fas fa-check-circle ic ic-circle-check" aria-hidden="true"><svg viewBox="0 0 512 512"><use href="#i-circle-check"/></svg></i>WhatsApp opened — please send the message there. (Email delivery had an issue.)';
+    bTx.textContent='Not sent';btn.style.background='linear-gradient(135deg,#ef4444,#b91c1c)';
+    fOk.innerHTML='Message could not be sent. Please tap the green WhatsApp button below or email praveen@chennaidigitalteam.com.';
   }
-  fOk.classList.remove('hide');cForm.reset();
-  setTimeout(()=>{bTx.textContent='Send Message';btn.disabled=false;btn.style.background='';fOk.classList.add('hide')},5000);
+  fOk.classList.remove('hide');
+  setTimeout(()=>{bTx.textContent='Send Message';btn.disabled=false;btn.style.background='';fOk.classList.add('hide')},6000);
 })}
+
+/* WHATSAPP BUTTON - opens chat; pre-fills with whatever the visitor already typed */
+const waBtn=document.getElementById('waBtn');
+if(waBtn){waBtn.addEventListener('click',()=>{
+  const n=(document.getElementById('fname')||{}).value||'',sv=(document.getElementById('fservice')||{}).value||'',m=(document.getElementById('fmsg')||{}).value||'';
+  let t='Hi, I found you through your website.';
+  if(n.trim())t+=`\nName: ${n.trim()}`;
+  if(sv)t+=`\nService: ${sv}`;
+  if(m.trim())t+=`\nMessage: ${m.trim()}`;
+  waBtn.href=`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(t)}`;
+});}
 
 /* BACK TO TOP */
 const btt=document.getElementById('btt');
